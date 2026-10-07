@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recorded Lectures - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="faculty-logo">
+
+        Lex Mentora
+
+    </a>
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('student_announcements') }}">
+            Announcements
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="recorded-lecture-page">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="recorded-lecture-header">
+
+        <div class="recorded-lecture-icon">
+            🎥
+        </div>
+
+        <h1>
+            {{ subject.subject_name }}
+        </h1>
+
+        <p>
+            Recorded Lectures
+        </p>
+
+        <span class="lecture-semester">
+            {{ subject.semester }}
+        </span>
+
+    </div>
+
+
+    <!-- LECTURES -->
+
+    {% if lectures %}
+
+        <div class="recorded-lecture-grid">
+
+            {% for lecture in lectures %}
+
+                <div class="recorded-lecture-card">
+
+
+                    <div class="lecture-card-top">
+
+                        <div class="lecture-icon">
+                            🎥
+                        </div>
+
+                        <span class="lecture-badge">
+                            VIDEO
+                        </span>
+
+                    </div>
+
+
+                    <h2>
+                        {{ lecture.title }}
+                    </h2>
+
+
+                    {% if lecture.description %}
+
+                        <p class="lecture-description">
+                            {{ lecture.description }}
+                        </p>
+
+                    {% endif %}
+
+
+                    <div class="lecture-info">
+
+                        <span class="lecture-info-label">
+                            Recorded Lecture
+                        </span>
+
+                        <span class="lecture-info-text">
+                            Available for this subject
+                        </span>
+
+                    </div>
+
+
+                    {% if lecture.video_url %}
+
+                        <a
+                            href="{{ lecture.video_url }}"
+                            target="_blank"
+                            class="lecture-watch-btn"
+                        >
+
+                            ▶ Watch Lecture →
+
+                        </a>
+
+                    {% endif %}
+
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- NO LECTURES -->
+
+        <div class="no-recorded-lectures">
+
+            <div class="no-lecture-icon">
+                🎥
+            </div>
+
+            <h2>
+                No Recorded Lectures Available
+            </h2>
+
+            <p>
+                No lectures have been added for this subject yet.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+
+    <!-- BACK TO DASHBOARD -->
+
+    <div class="lecture-back-dashboard">
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+</main>
+
+
+<footer class="footer">
+
+    <p>
+        © 2026
+        <span>Lex Mentora</span>
+        — Law Tutoring Institute
+    </p>
+
+</footer>
+
+</body>
+
+</html>

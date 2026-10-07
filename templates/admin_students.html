@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="admin-page">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="admin-header">
+
+        <div class="admin-logo">
+
+            ⚖ <span>Lex Mentora</span>
+
+        </div>
+
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="admin-logout">
+
+            ← Dashboard
+
+        </a>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="admin-container">
+
+
+        <!-- PAGE HEADER -->
+
+        <section class="admin-welcome">
+
+            <div>
+
+                <h1>
+                    👨‍🎓 Student Management
+                </h1>
+
+                <p>
+                    View and manage all registered students.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STUDENTS TABLE ================= -->
+
+        <h2 class="admin-section-title">
+            Registered Students
+        </h2>
+
+
+        {% if students %}
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+
+                        <th>Phone</th>
+
+                        <th>Semester</th>
+
+                        <th>Joined Date</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>
+                            {{ student.student_id }}
+                        </td>
+
+
+                        <td>
+                            {{ student.name }}
+                        </td>
+
+
+                        <td>
+                            {{ student.email }}
+                        </td>
+
+
+                        <td>
+                            {{ student.phone or '-' }}
+                        </td>
+
+
+                        <td>
+                            {{ student.semester or '-' }}
+                        </td>
+
+
+                        <td>
+                            {{ student.date_joined }}
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if student.status == "Pending" %}
+
+                                <span class="status-pending">
+                                    ⏳ Pending
+                                </span>
+
+                            {% elif student.status == "Active" %}
+
+                                <span class="status-active">
+                                    ✅ Active
+                                </span>
+
+                            {% elif student.status == "Rejected" %}
+
+                                <span class="status-rejected">
+                                    ❌ Rejected
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-inactive">
+                                    🚫 Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td>
+
+                            {% if student.status == "Pending" %}
+
+                                <a href="{{ url_for(
+                                    'approve_student',
+                                    student_id=student.student_id
+                                ) }}"
+                                   class="action-approve">
+
+                                    Approve
+
+                                </a>
+
+
+                                <a href="{{ url_for(
+                                    'reject_student',
+                                    student_id=student.student_id
+                                ) }}"
+                                   class="action-reject">
+
+                                    Reject
+
+                                </a>
+
+
+                            {% elif student.status == "Active" %}
+
+                                <span class="no-action">
+                                    Approved
+                                </span>
+
+
+                            {% elif student.status == "Rejected" %}
+
+                                <span class="no-action">
+                                    Rejected
+                                </span>
+
+
+                            {% else %}
+
+                                <span class="no-action">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="no-materials">
+
+            <div class="management-icon">
+                👨‍🎓
+            </div>
+
+            <h3>
+                No Students Found
+            </h3>
+
+            <p>
+                No students have registered yet.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

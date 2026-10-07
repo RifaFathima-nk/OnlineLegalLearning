@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recorded Lectures | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-page">
+
+<header class="admin-header">
+
+    <div class="admin-logo">
+        ⚖ <span>Lex Mentora</span>
+    </div>
+
+    <div class="admin-header-right">
+
+        <span class="admin-name">
+            👨‍💼 {{ session["admin_name"] }}
+        </span>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="admin-logout">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="admin-container">
+
+    <section class="admin-welcome">
+
+        <div>
+            <h1>Recorded Lectures</h1>
+
+            <p>
+                View and manage recorded lectures uploaded by faculty.
+            </p>
+        </div>
+
+    </section>
+
+
+    {% if lectures %}
+
+        <div class="admin-lectures-list">
+
+            {% for lecture in lectures %}
+
+                <div class="admin-lecture-card">
+
+                    <div class="admin-lecture-icon">
+                        🎥
+                    </div>
+
+
+                    <div class="admin-lecture-info">
+
+                        <h3>
+                            {{ lecture.title }}
+                        </h3>
+
+                        <p>
+                            <strong>Subject:</strong>
+                            {{ lecture.subject_name }}
+                        </p>
+
+                        <p>
+                            <strong>Semester:</strong>
+                            {{ lecture.semester }}
+                        </p>
+
+                        {% if lecture.description %}
+
+                            <p>
+                                <strong>Description:</strong>
+                                {{ lecture.description }}
+                            </p>
+
+                        {% endif %}
+
+
+                        {% if lecture.upload_date %}
+
+                            <p class="admin-lecture-date">
+                                Uploaded:
+                                {{ lecture.upload_date }}
+                            </p>
+
+                        {% endif %}
+
+
+                        <div class="admin-lecture-actions">
+
+                            {% if lecture.video_url %}
+
+                                <a href="{{ lecture.video_url }}"
+                                   target="_blank"
+                                   class="admin-view-btn">
+                                    Watch Lecture
+                                </a>
+
+                            {% endif %}
+
+
+                            <a href="{{ url_for(
+                                'admin_delete_recorded_lecture',
+                                lecture_id=lecture.lecture_id
+                            ) }}"
+                               class="admin-delete-btn"
+                               onclick="return confirm(
+                                   'Are you sure you want to delete this recorded lecture?'
+                               );">
+
+                                Delete
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="admin-empty-state">
+
+            <div class="admin-empty-icon">
+                🎥
+            </div>
+
+            <h2>No Recorded Lectures</h2>
+
+            <p>
+                No recorded lectures have been uploaded yet.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="admin-back-btn">
+
+        ← Back to Admin Dashboard
+
+    </a>
+
+</main>
+
+
+<footer class="footer">
+
+    © 2026 <span>Lex Mentora</span>. All Rights Reserved.
+
+</footer>
+
+</body>
+</html>

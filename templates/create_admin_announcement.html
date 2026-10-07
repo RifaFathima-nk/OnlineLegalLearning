@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Announcement | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="admin-page">
+
+
+    <header class="admin-header">
+
+        <div class="admin-logo">
+            ⚖ <span>Lex Mentora</span>
+        </div>
+
+        <div class="admin-header-right">
+
+            <span class="admin-name">
+                👨‍💼 Admin
+            </span>
+
+            <a href="{{ url_for('admin_logout') }}"
+               class="admin-logout">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="admin-container">
+
+
+        <section class="admin-welcome">
+
+            <div>
+
+                <h1>
+                    Create Announcement
+                </h1>
+
+                <p>
+                    Publish an academic announcement for students.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <div class="admin-form-card">
+
+
+            <form method="POST">
+
+
+                <!-- SUBJECT -->
+
+                <div class="form-group">
+
+                    <label for="subject_id">
+                        Subject
+                    </label>
+
+                    <select id="subject_id"
+                            name="subject_id"
+                            required>
+
+                        <option value="">
+                            Select Subject
+                        </option>
+
+                        {% for subject in subjects %}
+
+                            <option value="{{ subject.subject_id }}">
+
+                                {{ subject.subject_name }}
+                                - {{ subject.semester }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- TITLE -->
+
+                <div class="form-group">
+
+                    <label for="title">
+                        Announcement Title
+                    </label>
+
+                    <input type="text"
+                           id="title"
+                           name="title"
+                           placeholder="Enter announcement title"
+                           required>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea id="description"
+                              name="description"
+                              rows="6"
+                              placeholder="Enter announcement details"
+                              required></textarea>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button type="submit"
+                        class="btn">
+
+                    Publish Announcement
+
+                </button>
+
+
+                <a href="{{ url_for('admin_announcements') }}"
+                   class="btn">
+
+                    Cancel
+
+                </a>
+
+
+            </form>
+
+
+        </div>
+
+
+    </main>
+
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

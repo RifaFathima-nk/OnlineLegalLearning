@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Announcements - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo-section">
+
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="Lex Mentora Logo">
+
+        <div class="logo-name">
+            LEX <span>MENTORA</span>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('student_announcements') }}">
+            Announcements
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1 class="page-title">
+        Announcements
+    </h1>
+
+    <p class="page-subtitle">
+        Stay updated with the latest academic announcements.
+    </p>
+
+
+    {% if announcements %}
+
+        <div class="dashboard-grid">
+
+            {% for announcement in announcements %}
+
+                <div class="card">
+
+                    <div class="card-icon">
+                        📢
+                    </div>
+
+                    <h3>
+                        {{ announcement.title }}
+                    </h3>
+
+                    <p>
+                        {{ announcement.description }}
+                    </p>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        {{ announcement.subject_name }}
+                    </p>
+
+                    <p>
+                        <strong>Semester:</strong>
+                        {{ announcement.semester }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ announcement.date.strftime('%d %B %Y') if announcement.date else 'Date not available' }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card">
+
+            <div class="card-icon">
+                📢
+            </div>
+
+            <h3>No Announcements</h3>
+
+            <p>
+                There are currently no announcements available.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<footer class="footer">
+
+    <p>
+        © 2026 <span>Lex Mentora</span> — Law Tutoring Institute
+    </p>
+
+</footer>
+
+</body>
+</html>

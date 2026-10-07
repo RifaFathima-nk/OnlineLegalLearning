@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Study Materials | Admin - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="admin-page">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="admin-header">
+
+        <div class="admin-logo">
+
+            ⚖ <span>Lex Mentora</span>
+
+        </div>
+
+
+        <div class="admin-header-right">
+
+            <span class="admin-name">
+                👨‍💼 {{ session["admin_name"] }}
+            </span>
+
+            <a href="{{ url_for('admin_logout') }}"
+               class="admin-logout">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="admin-container">
+
+
+        <!-- ================= PAGE HEADER ================= -->
+
+        <section class="admin-welcome">
+
+            <div>
+
+                <h1>
+                    Study Materials
+                </h1>
+
+                <p>
+                    View and manage study materials
+                    uploaded by faculty.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= MATERIALS ================= -->
+
+        <h2 class="admin-section-title">
+
+            Available Study Materials
+
+        </h2>
+
+
+
+        {% if materials %}
+
+
+            <div class="admin-materials-list">
+
+
+                {% for material in materials %}
+
+                    <div class="admin-material-card">
+
+
+                        <!-- MATERIAL ICON -->
+
+                        <div class="admin-material-icon">
+
+                            📚
+
+                        </div>
+
+
+
+                        <!-- MATERIAL INFORMATION -->
+
+                        <div class="admin-material-info">
+
+
+                            <h3>
+
+                                {{ material.title }}
+
+                            </h3>
+
+
+                            <p>
+
+                                <strong>
+                                    Subject:
+                                </strong>
+
+                                {{ material.subject_name }}
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>
+                                    Semester:
+                                </strong>
+
+                                {{ material.semester }}
+
+                            </p>
+
+
+                            {% if material.description %}
+
+                                <p>
+
+                                    {{ material.description }}
+
+                                </p>
+
+                            {% endif %}
+
+
+                            {% if material.upload_date %}
+
+                                <p class="admin-material-date">
+
+                                    Uploaded:
+                                    {{ material.upload_date }}
+
+                                </p>
+
+                            {% endif %}
+
+
+
+                            <!-- ACTIONS -->
+
+                            <div class="admin-material-actions">
+
+
+                                <!-- VIEW / DOWNLOAD -->
+
+                                <a href="{{ url_for(
+                                            'uploaded_file',
+                                            filename=material.file_path
+                                        ) }}"
+                                   target="_blank"
+                                   class="admin-view-btn">
+
+                                    View Material
+
+                                </a>
+
+
+
+                                <!-- DELETE -->
+
+                                <a href="{{ url_for(
+                                            'admin_delete_study_material',
+                                            material_id=material.material_id
+                                        ) }}"
+                                   class="admin-delete-btn"
+                                   onclick="return confirm(
+                                       'Are you sure you want to delete this study material?'
+                                   );">
+
+                                    Delete
+
+                                </a>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- ================= NO MATERIALS ================= -->
+
+            <div class="admin-empty-state">
+
+                <div class="admin-empty-icon">
+
+                    📚
+
+                </div>
+
+
+                <h2>
+
+                    No Study Materials
+
+                </h2>
+
+
+                <p>
+
+                    No study materials have been
+                    uploaded by faculty yet.
+
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+
+        <!-- ================= BACK ================= -->
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="admin-back-btn">
+
+            ← Back to Dashboard
+
+        </a>
+
+
+    </main>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="admin-page">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="admin-header">
+
+        <div class="admin-logo">
+
+            ⚖ <span>Lex Mentora</span>
+
+        </div>
+
+
+        <div class="admin-header-right">
+
+            <span class="admin-name">
+                👨‍💼 {{ name }}
+            </span>
+
+            <a href="{{ url_for('admin_logout') }}"
+               class="admin-logout">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="admin-container">
+
+
+        <!-- ================= WELCOME ================= -->
+
+        <section class="admin-welcome">
+
+            <div>
+
+                <h1>
+                    Welcome, {{ name }} 👋
+                </h1>
+
+                <p>
+                    Manage and monitor the Lex Mentora platform.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <h2 class="admin-section-title">
+            Platform Overview
+        </h2>
+
+
+        <div class="admin-stats-grid">
+
+
+            <!-- STUDENTS -->
+
+            <div class="admin-stat-card">
+
+                <div class="admin-stat-icon">
+                    👨‍🎓
+                </div>
+
+                <div>
+
+                    <span>Total Students</span>
+
+                    <h2>
+                        {{ students }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MOCK TESTS -->
+
+            <div class="admin-stat-card">
+
+                <div class="admin-stat-icon">
+                    📝
+                </div>
+
+                <div>
+
+                    <span>Mock Tests</span>
+
+                    <h2>
+                        {{ mock_tests }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUESTION PAPERS -->
+
+            <div class="admin-stat-card">
+
+                <div class="admin-stat-icon">
+                    📄
+                </div>
+
+                <div>
+
+                    <span>Question Papers</span>
+
+                    <h2>
+                        {{ question_papers }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RECORDED LECTURES -->
+
+            <div class="admin-stat-card">
+
+                <div class="admin-stat-icon">
+                    🎥
+                </div>
+
+                <div>
+
+                    <span>Recorded Lectures</span>
+
+                    <h2>
+                        {{ lectures }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ANNOUNCEMENTS -->
+
+            <div class="admin-stat-card">
+
+                <div class="admin-stat-icon">
+                    📢
+                </div>
+
+                <div>
+
+                    <span>Announcements</span>
+
+                    <h2>
+                        {{ announcements }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDY MATERIALS -->
+
+            <div class="admin-stat-card">
+
+                <div class="admin-stat-icon">
+                    📚
+                </div>
+
+                <div>
+
+                    <span>Study Materials</span>
+
+                    <h2>
+                        {{ study_materials }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= MANAGEMENT ================= -->
+
+        <h2 class="admin-section-title">
+            Administration
+        </h2>
+
+
+        <div class="admin-management-grid">
+
+
+            <!-- ================= STUDENT MANAGEMENT ================= -->
+
+            <a href="{{ url_for('admin_students') }}"
+               class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    👨‍🎓
+                </div>
+
+                <h3>
+                    Student Management
+                </h3>
+
+                <p>
+                    View, approve and manage
+                    student accounts.
+                </p>
+
+            </a>
+
+
+
+            <!-- ================= FACULTY MANAGEMENT ================= -->
+
+            <a href="{{ url_for('admin_faculty') }}"
+               class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    👩‍🏫
+                </div>
+
+                <h3>
+                    Faculty Management
+                </h3>
+
+                <p>
+                    Manage faculty accounts
+                    and subject assignments.
+                </p>
+
+            </a>
+
+
+
+            <!-- ================= SUBJECT MANAGEMENT ================= -->
+
+            <a href="{{ url_for('admin_subjects') }}"
+               class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Subject Management
+                </h3>
+
+                <p>
+                    Add and manage subjects
+                    and semesters.
+                </p>
+
+            </a>
+
+
+
+            <!-- ================= STUDY MATERIALS ================= -->
+
+            <a href="{{ url_for('admin_study_materials') }}"
+               class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Study Materials
+                </h3>
+
+                <p>
+                    Upload and manage study
+                    materials for students.
+                </p>
+
+            </a>
+
+
+
+            <!-- ================= MOCK TEST MANAGEMENT ================= -->
+
+            <a href="{{ url_for('manage_mock_tests') }}"
+               class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    📝
+                </div>
+
+                <h3>
+                    Mock Test Management
+                </h3>
+
+                <p>
+                    Create and manage mock tests
+                    and questions.
+                </p>
+
+            </a>
+
+
+
+            <!-- ================= QUESTION PAPERS ================= -->
+
+            <a href="{{ url_for('admin_question_papers') }}"
+               class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    📄
+                </div>
+
+                <h3>
+                    Question Papers
+                </h3>
+
+                <p>
+                    Manage previous year
+                    question papers.
+                </p>
+
+            </a>
+
+
+
+            <!-- ================= RECORDED LECTURES ================= -->
+
+            <a href="{{ url_for('admin_recorded_lectures') }}"
+               class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    🎥
+                </div>
+
+                <h3>
+                    Recorded Lectures
+                </h3>
+
+                <p>
+                    Manage recorded lectures
+                    and learning videos.
+                </p>
+
+            </a>
+
+
+
+            <!-- ================= ANNOUNCEMENTS ================= -->
+
+            <a href="{{ url_for('admin_announcements') }}"
+               class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    📢
+                </div>
+
+                <h3>
+                    Announcements
+                </h3>
+
+                <p>
+                    View and manage academic
+                    announcements.
+                </p>
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

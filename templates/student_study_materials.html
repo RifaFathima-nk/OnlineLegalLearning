@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Study Materials - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="faculty-logo">
+
+        Lex Mentora
+
+    </a>
+
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('student_announcements') }}">
+            Announcements
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="study-material-page">
+
+
+    <!-- =========================
+         SUBJECT HEADER
+    ========================= -->
+
+    <div class="study-material-header">
+
+        <div class="study-material-icon">
+            📚
+        </div>
+
+
+        <h1>
+            {{ subject.subject_name }}
+        </h1>
+
+
+        <p>
+            Study Materials
+        </p>
+
+
+        <span class="study-semester">
+            {{ subject.semester }}
+        </span>
+
+    </div>
+
+
+
+    <!-- =========================
+         MATERIALS
+    ========================= -->
+
+    {% if materials %}
+
+        <!-- ================= INSTANT SEARCH BAR (FEATURE 3) ================= -->
+        <div class="material-search-toolbar" style="background: #ffffff; border: 1px solid #e1e6eb; border-radius: 10px; padding: 14px 18px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(16, 30, 49, 0.04); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+            <div style="display: flex; flex: 1; min-width: 250px; gap: 10px; align-items: center; position: relative;">
+                <span style="font-size: 16px; color: #777; position: absolute; left: 14px;">🔍</span>
+                <input 
+                    type="text" 
+                    id="materialSearchInput" 
+                    placeholder="Search materials by title or topic..." 
+                    style="width: 100%; padding: 10px 14px 10px 40px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 14px; outline: none; transition: border-color 0.2s;"
+                    onfocus="this.style.borderColor='#101e31';" 
+                    onblur="this.style.borderColor='#d0d7de';"
+                >
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span id="materialCounter" style="font-size: 13px; color: #64748b; font-weight: 500;">
+                    Showing <strong>{{ materials|length }}</strong> material{{ 's' if materials|length != 1 else '' }}
+                </span>
+                <button id="resetMaterialSearchBtn" type="button" style="padding: 8px 14px; background: #f1f3f5; border: 1px solid #d0d7de; border-radius: 6px; font-size: 13px; color: #444; font-weight: 600; cursor: pointer;">
+                    Clear
+                </button>
+            </div>
+        </div>
+
+        <div id="noMaterialMatches" style="display: none; text-align: center; padding: 35px 20px; background: white; border: 1px dashed #cbd5e1; border-radius: 10px; margin-bottom: 25px;">
+            <div style="font-size: 30px; margin-bottom: 8px;">🔍</div>
+            <h3 style="margin: 0 0 6px 0; color: #101e31; font-size: 17px;">No matching materials found</h3>
+            <p style="margin: 0 0 12px 0; color: #64748b; font-size: 13px;">Try typing a different keyword or reset search.</p>
+            <button type="button" onclick="document.getElementById('resetMaterialSearchBtn').click()" style="padding: 7px 14px; background: #101e31; color: white; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                Reset Search
+            </button>
+        </div>
+
+        <div class="study-material-grid">
+
+
+            {% for material in materials %}
+
+                <div class="study-material-card"
+                     data-title="{{ material.title|lower }}"
+                     data-desc="{{ (material.description or '')|lower }}">
+
+
+                    <!-- CARD TOP -->
+
+                    <div class="material-card-top">
+
+                        <div class="material-icon">
+                            📄
+                        </div>
+
+                        <span class="material-badge">
+                            PDF
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- TITLE -->
+
+                    <h2>
+                        {{ material.title }}
+                    </h2>
+
+
+
+                    <!-- DESCRIPTION -->
+
+                    {% if material.description %}
+
+                        <p class="material-description">
+                            {{ material.description }}
+                        </p>
+
+                    {% endif %}
+
+
+
+                    <!-- UPLOAD INFORMATION -->
+
+                    <div class="material-upload">
+
+                        <span class="upload-label">
+                            Uploaded
+                        </span>
+
+                        <span class="upload-date">
+                            {{ material.upload_date }}
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- PDF BUTTON -->
+
+                    {% if material.file_path %}
+
+                        <a
+                            href="{{ url_for(
+                                'uploaded_file',
+                                filename=material.file_path
+                            ) }}"
+                            class="material-view-btn"
+                            target="_blank"
+                        >
+
+                            View / Download PDF →
+
+                        </a>
+
+                    {% endif %}
+
+
+                </div>
+
+            {% endfor %}
+
+
+        </div>
+
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("materialSearchInput");
+            const resetBtn = document.getElementById("resetMaterialSearchBtn");
+            const counter = document.getElementById("materialCounter");
+            const noMatch = document.getElementById("noMaterialMatches");
+            const cards = document.querySelectorAll(".study-material-card");
+            const totalCount = cards.length;
+
+            function filterMaterials() {
+                const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const title = card.getAttribute("data-title") || "";
+                    const desc = card.getAttribute("data-desc") || "";
+
+                    const matches = !query || title.includes(query) || desc.includes(query);
+
+                    if (matches) {
+                        card.style.display = "";
+                        visibleCount++;
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+
+                if (counter) {
+                    counter.innerHTML = `Showing <strong>${visibleCount}</strong> of <strong>${totalCount}</strong> material${totalCount !== 1 ? 's' : ''}`;
+                }
+
+                if (noMatch) {
+                    noMatch.style.display = (visibleCount === 0 && totalCount > 0) ? "block" : "none";
+                }
+            }
+
+            if (searchInput) searchInput.addEventListener("input", filterMaterials);
+            if (resetBtn) {
+                resetBtn.addEventListener("click", function() {
+                    if (searchInput) searchInput.value = "";
+                    filterMaterials();
+                });
+            }
+        });
+        </script>
+
+
+    {% else %}
+
+
+        <!-- =========================
+             EMPTY STATE
+        ========================= -->
+
+        <div class="no-study-materials">
+
+            <div class="no-material-icon">
+                📚
+            </div>
+
+
+            <h2>
+                No Study Materials Available
+            </h2>
+
+
+            <p>
+                There are currently no study materials
+                uploaded for this subject.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         BACK TO DASHBOARD
+    ========================= -->
+
+    <div class="study-back-dashboard">
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026
+        <span>Lex Mentora</span>
+        — Law Tutoring Institute
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

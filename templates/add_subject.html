@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Subject - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-page">
+
+<header class="admin-header">
+
+    <div class="admin-logo">
+        ⚖ <span>Lex Mentora</span>
+    </div>
+
+    <div class="admin-header-right">
+
+        <span>Administrator</span>
+
+        <a href="{{ url_for('admin_subjects') }}"
+           class="admin-dashboard-btn">
+            ← Subjects
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="admin-logout">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="admin-container">
+
+    <div class="admin-welcome">
+
+        <div>
+            <h1>Add Subject</h1>
+
+            <p>
+                Add a new subject to the Lex Mentora learning platform.
+            </p>
+        </div>
+
+    </div>
+
+
+    <section class="admin-form-section">
+
+        <div class="admin-form-card">
+
+            <h2 class="admin-section-title">
+                Subject Details
+            </h2>
+
+
+            {% if error %}
+
+            <div class="form-error">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <form method="POST"
+                  action="{{ url_for('add_subject') }}">
+
+
+                <div class="form-group">
+
+                    <label for="subject_name">
+                        Subject Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject_name"
+                        name="subject_name"
+                        placeholder="Enter subject name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Enter subject description"></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="semester">
+                        Semester
+                    </label>
+
+                    <select
+                        id="semester"
+                        name="semester"
+                        required>
+
+                        <option value="">
+                            Select Semester
+                        </option>
+
+                        <option value="Semester 1">
+                            Semester 1
+                        </option>
+
+                        <option value="Semester 2">
+                            Semester 2
+                        </option>
+
+                        <option value="Semester 3">
+                            Semester 3
+                        </option>
+
+                        <option value="Semester 4">
+                            Semester 4
+                        </option>
+
+                        <option value="Semester 5">
+                            Semester 5
+                        </option>
+
+                        <option value="Semester 6">
+                            Semester 6
+                        </option>
+
+                        <option value="Semester 7">
+                            Semester 7
+                        </option>
+
+                        <option value="Semester 8">
+                            Semester 8
+                        </option>
+
+                        <option value="Semester 9">
+                            Semester 9
+                        </option>
+
+                        <option value="Semester 10">
+                            Semester 10
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <a href="{{ url_for('admin_subjects') }}"
+                       class="admin-cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="admin-submit-btn">
+                        Add Subject
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    © 2026 <span>Lex Mentora</span>. All Rights Reserved.
+
+</footer>
+
+</body>
+
+</html>

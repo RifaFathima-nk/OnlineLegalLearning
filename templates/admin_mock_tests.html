@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Mock Tests</title>
+</head>
+
+<body>
+
+    <h1>Manage Mock Tests</h1>
+
+    <a href="{{ url_for('create_mock_test') }}">
+        + Create New Mock Test
+    </a>
+
+    <hr>
+
+    {% if tests %}
+
+        {% for test in tests %}
+
+            <h2>{{ test.test_title }}</h2>
+
+            <p>
+                <strong>Subject:</strong>
+                {{ test.subject_name }}
+            </p>
+
+            <p>
+                <strong>Total Marks:</strong>
+                {{ test.total_marks }}
+            </p>
+
+            <p>
+                <strong>Duration:</strong>
+                {{ test.duration }} minutes
+            </p>
+
+            <a href="{{ url_for('add_mock_question', test_id=test.test_id) }}">
+                Add Questions
+            </a>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No mock tests created yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</body>
+</html>

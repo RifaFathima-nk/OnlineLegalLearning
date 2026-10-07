@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Case Study - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('faculty_dashboard') }}"
+       class="faculty-logo">
+        Lex Mentora
+    </a>
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('faculty_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('faculty_case_studies') }}">
+            Case Studies
+        </a>
+
+        <a href="{{ url_for('faculty_logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="faculty-case-page">
+
+    <div class="faculty-case-header">
+
+        <div>
+
+            <h1>Add Case Study</h1>
+
+            <p>
+                Create a legal case study for student practice.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="faculty-case-card">
+
+        <form method="POST">
+
+
+            <!-- Case Title -->
+
+            <label for="case_title">
+                Case Title
+            </label>
+
+            <input
+                type="text"
+                id="case_title"
+                name="case_title"
+                placeholder="Enter case title"
+                required
+            >
+
+
+            <!-- Case Description -->
+
+            <label for="case_description">
+                Case Description
+            </label>
+
+            <textarea
+                id="case_description"
+                name="case_description"
+                rows="6"
+                placeholder="Enter the case description"
+                required
+            ></textarea>
+
+
+            <!-- Subject -->
+
+            <label for="subject_id">
+                Subject
+            </label>
+
+            <select
+                id="subject_id"
+                name="subject_id"
+                required
+            >
+
+                <option value="">
+                    -- Select Subject --
+                </option>
+
+                {% for subject in subjects %}
+
+                    <option value="{{ subject.subject_id }}">
+
+                        {{ subject.subject_name }}
+                        - {{ subject.semester }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <!-- Buttons -->
+
+            <div>
+
+                <button type="submit">
+                    Add Case Study
+                </button>
+
+                <a href="{{ url_for('faculty_case_studies') }}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <a href="{{ url_for('faculty_case_studies') }}"
+       class="faculty-case-back">
+
+        ← Back to Case Studies
+
+    </a>
+
+</main>
+
+</body>
+
+</html>

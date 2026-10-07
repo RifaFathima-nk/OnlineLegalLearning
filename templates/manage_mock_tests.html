@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mock Tests | Lex Mentora</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            color: #071936;
+        }
+
+        .header {
+            background: #0b1b3a;
+            color: white;
+            padding: 20px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-family: Georgia, serif;
+        }
+
+        .back {
+            color: #c49b3b;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            padding: 35px 45px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .top h2 {
+            font-size: 25px;
+        }
+
+        .test-card {
+            background: white;
+
+            border: 1px solid #e3e6eb;
+
+            border-radius: 10px;
+
+            padding: 22px;
+
+            margin-bottom: 15px;
+        }
+
+        .test-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .info {
+            color: #718096;
+            margin-bottom: 6px;
+        }
+
+        /* BUTTON CONTAINER */
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* VIEW QUESTIONS BUTTON */
+
+        .view-btn {
+            display: inline-block;
+
+            background: #0b1b3a;
+            color: white;
+
+            padding: 10px 16px;
+
+            border-radius: 6px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .view-btn:hover {
+            background: #162d55;
+        }
+
+        /* VIEW RESULTS BUTTON */
+
+        .results-btn {
+            display: inline-block;
+
+            background: #bd9639;
+            color: white;
+
+            padding: 10px 16px;
+
+            border-radius: 6px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .results-btn:hover {
+            background: #a9822f;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            color: #718096;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <h1>
+            Lex Mentora
+        </h1>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="back">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+
+        <!-- TOP SECTION -->
+
+        <div class="top">
+
+            <h2>
+                Mock Tests
+            </h2>
+
+            <a href="{{ url_for('create_mock_test') }}"
+               class="results-btn">
+                + Create New Mock Test
+            </a>
+
+        </div>
+
+
+        <!-- MOCK TESTS -->
+
+        {% if tests %}
+
+
+            {% for test in tests %}
+
+                <div class="test-card">
+
+
+                    <!-- TEST TITLE -->
+
+                    <h3>
+                        {{ test.test_title }}
+                    </h3>
+
+
+                    <!-- SUBJECT -->
+
+                    <p class="info">
+
+                        <strong>Subject:</strong>
+
+                        {{ test.subject_name }}
+
+                    </p>
+
+
+                    <!-- TOTAL MARKS -->
+
+                    <p class="info">
+
+                        <strong>Total Marks:</strong>
+
+                        {{ test.total_marks }}
+
+                    </p>
+
+
+                    <!-- DURATION -->
+
+                    <p class="info">
+
+                        <strong>Duration:</strong>
+
+                        {{ test.duration }} minutes
+
+                    </p>
+
+
+                    <!-- TEST ID -->
+
+                    <p class="info">
+
+                        <strong>Test ID:</strong>
+
+                        {{ test.test_id }}
+
+                    </p>
+
+
+                    <!-- VIEW BUTTONS -->
+
+                    <div class="button-group">
+
+
+                        <!-- VIEW QUESTIONS -->
+
+                        <a href="{{ url_for(
+                            'manage_mock_questions',
+                            test_id=test.test_id
+                        ) }}"
+                           class="view-btn">
+
+                            View Questions
+
+                        </a>
+
+
+                        <!-- VIEW RESULTS -->
+
+                        <a href="{{ url_for(
+                            'mock_test_results',
+                            test_id=test.test_id
+                        ) }}"
+                           class="results-btn">
+
+                            View Results
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <!-- EMPTY MESSAGE -->
+
+            <div class="empty">
+
+                No mock tests available.
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</body>
+
+</html>

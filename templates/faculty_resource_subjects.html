@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ resource_title }} | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .resource-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .resource-header {
+            margin-bottom: 35px;
+        }
+
+        .resource-header h1 {
+            color: #101e31;
+            margin-bottom: 8px;
+        }
+
+        .resource-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .resource-subjects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .resource-subject-card {
+            background: #ffffff;
+            border-left: 5px solid #958351;
+            border-radius: 12px;
+            padding: 25px;
+            text-decoration: none;
+            color: #101e31;
+            box-shadow: 0 4px 15px rgba(16, 30, 49, 0.08);
+            transition: 0.3s;
+        }
+
+        .resource-subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(16, 30, 49, 0.15);
+        }
+
+        .resource-subject-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .resource-subject-card h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .resource-subject-card p {
+            margin: 0;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .no-subjects {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(16, 30, 49, 0.08);
+        }
+
+        .back-dashboard {
+            margin-top: 35px;
+        }
+
+        .back-dashboard a {
+            color: #101e31;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+
+            .resource-subjects {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .resource-subjects {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+
+            <h1>Lex Mentora</h1>
+
+        </div>
+
+        <a href="{{ url_for('faculty_logout') }}"
+           class="logout">
+
+            Logout
+
+        </a>
+
+    </header>
+
+
+    <main class="resource-page">
+
+        <div class="resource-header">
+
+            <h1>{{ resource_title }}</h1>
+
+            <p>
+                Select a subject to manage {{ resource_title|lower }}.
+            </p>
+
+        </div>
+
+
+        {% if subjects %}
+
+        <div class="resource-subjects">
+
+            {% for subject in subjects %}
+
+                {% if resource == "study-materials" %}
+
+                    <a href="{{ url_for(
+                        'faculty_study_materials',
+                        subject_id=subject.subject_id
+                    ) }}"
+                       class="resource-subject-card">
+
+                {% elif resource == "recorded-lectures" %}
+
+                    <a href="{{ url_for(
+                        'faculty_recorded_lectures',
+                        subject_id=subject.subject_id
+                    ) }}"
+                       class="resource-subject-card">
+
+                {% elif resource == "previous-papers" %}
+
+                    <a href="{{ url_for(
+                        'faculty_previous_question_papers',
+                        subject_id=subject.subject_id
+                    ) }}"
+                       class="resource-subject-card">
+
+                {% elif resource == "announcements" %}
+
+                    <a href="{{ url_for(
+                        'faculty_announcements',
+                        subject_id=subject.subject_id
+                    ) }}"
+                       class="resource-subject-card">
+
+                {% endif %}
+
+
+                    <div class="resource-subject-icon">
+                        ⚖️
+                    </div>
+
+                    <h2>
+                        {{ subject.subject_name }}
+                    </h2>
+
+                    <p>
+                        {{ subject.semester }}
+                    </p>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="no-subjects">
+
+            <h2>No Subjects Assigned</h2>
+
+            <p>
+                You currently have no active subjects assigned to you.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="back-dashboard">
+
+            <a href="{{ url_for('faculty_dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

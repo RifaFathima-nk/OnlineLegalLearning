@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Question Paper | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="faculty-subject-header">
+
+        <div class="faculty-subject-logo">
+
+            📄 <span>Lex Mentora</span>
+
+        </div>
+
+
+        <a href="{{ url_for(
+                'faculty_previous_question_papers',
+                subject_id=subject.subject_id
+            ) }}"
+           class="faculty-back-btn">
+
+            ← Back to Question Papers
+
+        </a>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="faculty-subject-container">
+
+
+        <!-- PAGE INFORMATION -->
+
+        <div class="faculty-subject-info">
+
+            <div class="subject-icon-large">
+                📄
+            </div>
+
+            <div>
+
+                <h1>
+                    Upload Previous Question Paper
+                </h1>
+
+                <p>
+                    {{ subject.subject_name }}
+                    • {{ subject.semester }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FORM ================= -->
+
+        <div class="announcement-form-card">
+
+            <h2>
+                Question Paper Details
+            </h2>
+
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+
+                <!-- PAPER TITLE -->
+
+                <div class="form-group">
+
+                    <label for="paper_title">
+                        Paper Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="paper_title"
+                        name="paper_title"
+                        placeholder="Enter question paper title"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- YEAR -->
+
+                <div class="form-group">
+
+                    <label for="year">
+                        Year
+                    </label>
+
+                    <input
+                        type="number"
+                        id="year"
+                        name="year"
+                        placeholder="Example: 2025"
+                        min="2000"
+                        max="2100"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- SEMESTER -->
+
+                <div class="form-group">
+
+                    <label for="semester">
+                        Semester
+                    </label>
+
+                    <input
+                        type="text"
+                        id="semester"
+                        name="semester"
+                        value="{{ subject.semester }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PDF FILE -->
+
+                <div class="form-group">
+
+                    <label for="file">
+                        Upload Question Paper (PDF)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="file"
+                        name="file"
+                        accept=".pdf"
+                        required
+                    >
+
+                    <small>
+                        Only PDF files are allowed.
+                    </small>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="announcement-form-buttons">
+
+                    <button type="submit"
+                            class="btn btn-gold">
+
+                        📤 Upload Question Paper
+
+                    </button>
+
+
+                    <a href="{{ url_for(
+                            'faculty_previous_question_papers',
+                            subject_id=subject.subject_id
+                        ) }}"
+                       class="btn">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

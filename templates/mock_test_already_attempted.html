@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Already Attempted - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .attempted-page {
+            min-height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .attempted-card {
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(16, 30, 49, 0.08);
+        }
+
+        .attempted-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .attempted-card h1 {
+            color: #101e31;
+            margin-bottom: 12px;
+        }
+
+        .attempted-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .previous-score {
+            margin: 25px 0;
+            padding: 18px;
+            background: #f4f5f6;
+            border-radius: 8px;
+        }
+
+        .previous-score strong {
+            color: #101e31;
+        }
+
+        .attempted-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .attempted-buttons a {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .btn-primary {
+            background: #111d2f;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #eef0f3;
+            color: #111d2f;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo-section">
+
+        <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="Lex Mentora Logo"
+        >
+
+        <div class="logo-name">
+            LEX <span>MENTORA</span>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('mock_tests') }}">
+            Mock Tests
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="attempted-page">
+
+    <div class="attempted-card">
+
+        <div class="attempted-icon">
+            ℹ️
+        </div>
+
+        <h1>
+            Test Already Attempted
+        </h1>
+
+        <p>
+            You have already attempted this mock test.
+            Each mock test can be attempted only once.
+        </p>
+
+        <h2>
+            {{ test.test_title }}
+        </h2>
+
+        <p>
+            <strong>Subject:</strong>
+            {{ test.subject_name }}
+        </p>
+
+        <div class="previous-score">
+
+            <strong>
+                Your Score
+            </strong>
+
+            <br><br>
+
+            {{ attempt.score }}
+            /
+            {{ attempt.total_marks }}
+
+            <br><br>
+
+            <small>
+                Attempted on:
+                {{ attempt.attempted_at }}
+            </small>
+
+        </div>
+
+        <div class="attempted-buttons">
+
+            <a
+                href="{{ url_for('review_mock_test', test_id=test.test_id) }}"
+                class="btn-primary"
+                style="background: #bd9639; color: white;"
+            >
+                📖 Review Questions &amp; Answer Key
+            </a>
+
+            <a
+                href="{{ url_for('my_mock_attempts') }}"
+                class="btn-primary"
+            >
+                View My Results
+            </a>
+
+            <a
+                href="{{ url_for('mock_tests') }}"
+                class="btn-secondary"
+            >
+                Back to Mock Tests
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+
+    <p>
+        © 2026
+        <span>Lex Mentora</span>
+        — Law Tutoring Institute
+    </p>
+
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Question - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('faculty_dashboard') }}"
+       class="faculty-logo">
+        Lex Mentora
+    </a>
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('faculty_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('faculty_logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="faculty-case-page">
+
+
+    <!-- Header -->
+
+    <div class="faculty-case-header">
+
+        <div>
+
+            <h1>Add Question</h1>
+
+            <p>
+                Add a multiple-choice question to:
+                <strong>{{ case.case_title }}</strong>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Form -->
+
+    <div class="faculty-case-card">
+
+        <form method="POST">
+
+
+            <!-- Question -->
+
+            <label for="question">
+                Question
+            </label>
+
+            <textarea
+                id="question"
+                name="question"
+                rows="5"
+                placeholder="Enter the question"
+                required
+            ></textarea>
+
+
+            <!-- Option A -->
+
+            <label for="option_a">
+                Option A
+            </label>
+
+            <input
+                type="text"
+                id="option_a"
+                name="option_a"
+                placeholder="Enter option A"
+                required
+            >
+
+
+            <!-- Option B -->
+
+            <label for="option_b">
+                Option B
+            </label>
+
+            <input
+                type="text"
+                id="option_b"
+                name="option_b"
+                placeholder="Enter option B"
+                required
+            >
+
+
+            <!-- Option C -->
+
+            <label for="option_c">
+                Option C
+            </label>
+
+            <input
+                type="text"
+                id="option_c"
+                name="option_c"
+                placeholder="Enter option C"
+                required
+            >
+
+
+            <!-- Option D -->
+
+            <label for="option_d">
+                Option D
+            </label>
+
+            <input
+                type="text"
+                id="option_d"
+                name="option_d"
+                placeholder="Enter option D"
+                required
+            >
+
+
+            <!-- Correct Answer -->
+
+            <label for="correct_answer">
+                Correct Answer
+            </label>
+
+            <select
+                id="correct_answer"
+                name="correct_answer"
+                required
+            >
+
+                <option value="">
+                    -- Select Correct Answer --
+                </option>
+
+                <option value="A">
+                    A
+                </option>
+
+                <option value="B">
+                    B
+                </option>
+
+                <option value="C">
+                    C
+                </option>
+
+                <option value="D">
+                    D
+                </option>
+
+            </select>
+
+
+            <!-- Buttons -->
+
+            <div>
+
+                <button type="submit">
+                    Add Question
+                </button>
+
+                <a href="{{ url_for(
+                    'manage_case_questions',
+                    case_id=case.case_id
+                ) }}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Back -->
+
+    <a href="{{ url_for(
+        'manage_case_questions',
+        case_id=case.case_id
+    ) }}"
+       class="faculty-case-back">
+
+        ← Back to Questions
+
+    </a>
+
+</main>
+
+</body>
+
+</html>

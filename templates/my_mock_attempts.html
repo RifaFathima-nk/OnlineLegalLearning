@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Mock Test Results - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .results-page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .results-header {
+            margin-bottom: 30px;
+        }
+
+        .results-header h1 {
+            margin: 0;
+            color: #101e31;
+            font-size: 30px;
+        }
+
+        .results-header p {
+            margin-top: 8px;
+            color: #666;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .result-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 22px;
+            transition: 0.2s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 6px 18px rgba(16, 30, 49, 0.08);
+        }
+
+        .result-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .result-card h2 {
+            margin: 0 0 10px;
+            color: #101e31;
+            font-size: 19px;
+        }
+
+        .result-info {
+            margin: 8px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .score {
+            margin-top: 18px;
+            padding: 12px;
+            background: #f4f5f6;
+            border-radius: 7px;
+            color: #101e31;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .attempt-date {
+            margin-top: 12px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .empty-results {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            color: #777;
+        }
+
+        .result-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .result-actions a {
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #111d2f;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #958351;
+        }
+
+        .btn-secondary {
+            background: #eef0f3;
+            color: #111d2f;
+        }
+
+        .btn-secondary:hover {
+            background: #dfe3e7;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo-section">
+
+        <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="Lex Mentora Logo"
+        >
+
+        <div class="logo-name">
+            LEX <span>MENTORA</span>
+        </div>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('mock_tests') }}">
+            Mock Tests
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- MAIN -->
+
+<main class="results-page">
+
+
+    <div class="results-header">
+
+        <h1>
+            My Mock Test Results
+        </h1>
+
+        <p>
+            View your previous mock test attempts and scores.
+        </p>
+
+    </div>
+
+
+    {% if attempts %}
+
+        <div class="results-grid">
+
+            {% for attempt in attempts %}
+
+                <div class="result-card">
+
+                    <div class="result-icon">
+                        🧠
+                    </div>
+
+
+                    <h2>
+                        {{ attempt.test_title }}
+                    </h2>
+
+
+                    <div class="result-info">
+
+                        <strong>
+                            Subject:
+                        </strong>
+
+                        {{ attempt.subject_name }}
+
+                    </div>
+
+
+                    <div class="score">
+
+                        Score:
+                        {{ attempt.score }}
+                        /
+                        {{ attempt.total_marks }}
+
+                    </div>
+
+
+                    <div class="attempt-date">
+
+                        <strong>
+                            Attempted On:
+                        </strong>
+
+                        {{ attempt.attempted_at }}
+
+                    </div>
+
+                    <div style="margin-top: 14px; border-top: 1px solid #edf2f7; padding-top: 12px;">
+                        <a href="{{ url_for('review_mock_test', test_id=attempt.test_id) }}" style="display: inline-block; background: #0b1b3a; color: #c49b3b; font-weight: 600; font-size: 13px; padding: 7px 14px; border-radius: 5px; text-decoration: none;">
+                            📖 Review Questions &amp; Answer Key
+                        </a>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <div class="empty-results">
+
+            <h3>
+                No Mock Tests Attempted Yet
+            </h3>
+
+            <p>
+                You have not attempted any mock tests.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="result-actions">
+
+        <a
+            href="{{ url_for('mock_tests') }}"
+            class="btn-primary"
+        >
+            ← Back to Mock Tests
+        </a>
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="btn-secondary"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026
+
+        <span>
+            Lex Mentora
+        </span>
+
+        — Law Tutoring Institute
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

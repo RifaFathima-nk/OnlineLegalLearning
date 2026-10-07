@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Management - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-page">
+
+<header class="admin-header">
+
+    <div class="admin-logo">
+        ⚖ <span>Lex Mentora</span>
+    </div>
+
+    <div class="admin-header-right">
+        <span>Administrator</span>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="admin-dashboard-btn">
+            ← Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="admin-logout">
+            Logout
+        </a>
+    </div>
+
+</header>
+
+
+<main class="admin-container">
+
+    <div class="admin-welcome">
+
+        <div>
+            <h1>Faculty Management</h1>
+
+            <p>
+                Manage faculty members and their account status.
+            </p>
+        </div>
+
+        <a href="{{ url_for('add_faculty') }}"
+           class="admin-add-btn">
+            + Add Faculty
+        </a>
+
+    </div>
+
+
+    <section class="admin-table-section">
+
+        <h2 class="admin-section-title">
+            Faculty Members
+        </h2>
+
+        {% if faculty %}
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Qualification</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for member in faculty %}
+
+                    <tr>
+
+                        <td>
+                            {{ member.faculty_id }}
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ member.name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ member.qualification or '-' }}
+                        </td>
+
+                        <td>
+                            {{ member.email or '-' }}
+                        </td>
+
+                        <td>
+                            {{ member.phone or '-' }}
+                        </td>
+
+                        <td>
+                            {{ member.department or '-' }}
+                        </td>
+
+                        <td>
+
+                            {% if member.status == 'Active' %}
+
+                                <span class="status-badge status-active">
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge status-inactive">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if member.status == 'Active' %}
+
+                                <a href="{{ url_for('deactivate_faculty', faculty_id=member.faculty_id) }}"
+                                   class="admin-action-btn deactivate">
+                                    Deactivate
+                                </a>
+
+                            {% else %}
+
+                                <a href="{{ url_for('activate_faculty', faculty_id=member.faculty_id) }}"
+                                   class="admin-action-btn activate">
+                                    Activate
+                                </a>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="admin-empty-state">
+
+            <div class="empty-icon">
+                👨‍🏫
+            </div>
+
+            <h3>No Faculty Members Found</h3>
+
+            <p>
+                There are currently no faculty members registered.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    © 2026 <span>Lex Mentora</span>. All Rights Reserved.
+</footer>
+
+</body>
+</html>

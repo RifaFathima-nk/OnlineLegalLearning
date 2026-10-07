@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mock Tests - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('dashboard') }}" class="faculty-logo">
+        Lex Mentora
+    </a>
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('faculty_information') }}">
+            Faculty
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="mock-test-page">
+
+    <div class="mock-test-header">
+
+        <div class="mock-test-icon">
+            📝
+        </div>
+
+        <h1>Mock Tests</h1>
+
+        <p>
+            Test your knowledge and prepare for your examinations.
+        </p>
+
+    </div>
+
+
+    {% if tests %}
+
+        <!-- ================= INSTANT SEARCH BAR ================= -->
+        <div class="test-search-toolbar" style="background: #ffffff; border: 1px solid #e1e6eb; border-radius: 10px; padding: 14px 18px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(16, 30, 49, 0.04); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+            <div style="display: flex; flex: 1; min-width: 250px; gap: 10px; align-items: center; position: relative;">
+                <span style="font-size: 16px; color: #777; position: absolute; left: 14px;">🔍</span>
+                <input 
+                    type="text" 
+                    id="mockSearchInput" 
+                    placeholder="Search mock tests by title or subject..." 
+                    style="width: 100%; padding: 10px 14px 10px 40px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 14px; outline: none; transition: border-color 0.2s;"
+                    onfocus="this.style.borderColor='#101e31';" 
+                    onblur="this.style.borderColor='#d0d7de';"
+                >
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span id="testCounter" style="font-size: 13px; color: #64748b; font-weight: 500;">
+                    Showing <strong>{{ tests|length }}</strong> mock test{{ 's' if tests|length != 1 else '' }}
+                </span>
+                <button id="resetTestSearchBtn" type="button" style="padding: 8px 14px; background: #f1f3f5; border: 1px solid #d0d7de; border-radius: 6px; font-size: 13px; color: #444; font-weight: 600; cursor: pointer;">
+                    Clear
+                </button>
+            </div>
+        </div>
+
+        <div id="noTestMatches" style="display: none; text-align: center; padding: 35px 20px; background: white; border: 1px dashed #cbd5e1; border-radius: 10px; margin-bottom: 25px;">
+            <div style="font-size: 30px; margin-bottom: 8px;">🔍</div>
+            <h3 style="margin: 0 0 6px 0; color: #101e31; font-size: 17px;">No matching mock tests</h3>
+            <p style="margin: 0 0 12px 0; color: #64748b; font-size: 13px;">Try searching for a different test name or subject.</p>
+            <button type="button" onclick="document.getElementById('resetTestSearchBtn').click()" style="padding: 7px 14px; background: #101e31; color: white; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                Reset Search
+            </button>
+        </div>
+
+        <div class="mock-test-grid">
+
+            {% for test in tests %}
+
+                <div class="mock-test-card"
+                     data-title="{{ test.test_title|lower }}"
+                     data-subject="{{ test.subject_name|lower }}">
+
+                    <div class="mock-test-card-top">
+
+                        <div class="mock-test-card-icon">
+                            🧠
+                        </div>
+
+                        <span class="test-badge">
+                            Mock Test
+                        </span>
+
+                    </div>
+
+
+                    <h2>
+                        {{ test.test_title }}
+                    </h2>
+
+
+                    <div class="mock-test-info">
+
+                        <div class="mock-info-item">
+
+                            <span class="mock-info-label">
+                                Subject
+                            </span>
+
+                            <span class="mock-info-value">
+                                {{ test.subject_name }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="mock-info-item">
+
+                            <span class="mock-info-label">
+                                Total Marks
+                            </span>
+
+                            <span class="mock-info-value">
+                                {{ test.total_marks }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="mock-info-item">
+
+                            <span class="mock-info-label">
+                                Duration
+                            </span>
+
+                            <span class="mock-info-value">
+                                {{ test.duration }} minutes
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <a href="{{ url_for('take_mock_test', test_id=test.test_id) }}"
+                       class="mock-start-btn">
+
+                        Start Test →
+
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("mockSearchInput");
+            const resetBtn = document.getElementById("resetTestSearchBtn");
+            const counter = document.getElementById("testCounter");
+            const noMatch = document.getElementById("noTestMatches");
+            const cards = document.querySelectorAll(".mock-test-card");
+            const totalCount = cards.length;
+
+            function filterTests() {
+                const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const title = card.getAttribute("data-title") || "";
+                    const subject = card.getAttribute("data-subject") || "";
+
+                    const matches = !query || title.includes(query) || subject.includes(query);
+
+                    if (matches) {
+                        card.style.display = "";
+                        visibleCount++;
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+
+                if (counter) {
+                    counter.innerHTML = `Showing <strong>${visibleCount}</strong> of <strong>${totalCount}</strong> mock test${totalCount !== 1 ? 's' : ''}`;
+                }
+
+                if (noMatch) {
+                    noMatch.style.display = (visibleCount === 0 && totalCount > 0) ? "block" : "none";
+                }
+            }
+
+            if (searchInput) searchInput.addEventListener("input", filterTests);
+            if (resetBtn) {
+                resetBtn.addEventListener("click", function() {
+                    if (searchInput) searchInput.value = "";
+                    filterTests();
+                });
+            }
+        });
+        </script>
+
+    {% else %}
+
+        <div class="no-mock-tests">
+
+            <div class="no-test-icon">
+                📝
+            </div>
+
+            <h2>No Mock Tests Available</h2>
+
+            <p>
+                Mock tests will be available here once they are added.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="mock-back-dashboard">
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+
+    <p>
+        © 2026 <span>Lex Mentora</span> — Law Tutoring Institute
+    </p>
+
+</footer>
+
+</body>
+
+</html>

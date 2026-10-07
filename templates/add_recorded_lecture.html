@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Add Recorded Lecture - Lex Mentora
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="faculty-subject-header">
+
+        <div class="faculty-subject-logo">
+
+            🎥 <span>Lex Mentora</span>
+
+        </div>
+
+
+        <a href="{{ url_for('faculty_recorded_lectures',
+                            subject_id=subject.subject_id) }}"
+           class="faculty-back-btn">
+
+            ← Back to Lectures
+
+        </a>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="faculty-subject-container">
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="faculty-subject-info">
+
+            <div class="subject-icon-large">
+                🎥
+            </div>
+
+
+            <div>
+
+                <h1>
+                    Add Recorded Lecture
+                </h1>
+
+                <p>
+                    {{ subject.subject_name }}
+                    • {{ subject.semester }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FORM ================= -->
+
+        <div class="lecture-form-card">
+
+
+            <h2>
+                Lecture Details
+            </h2>
+
+
+            <form method="POST">
+
+
+                <!-- TITLE -->
+
+                <div class="form-group">
+
+                    <label for="title">
+                        Lecture Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Enter lecture title"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Enter a short description about the lecture"
+                        rows="5"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- VIDEO URL -->
+
+                <div class="form-group">
+
+                    <label for="video_url">
+                        Video URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="video_url"
+                        name="video_url"
+                        placeholder="https://www.youtube.com/watch?v=..."
+                        required
+                    >
+
+                    <small>
+                        Paste the YouTube or other video link here.
+                    </small>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="lecture-form-buttons">
+
+                    <button type="submit"
+                            class="btn btn-gold">
+
+                        + Add Lecture
+
+                    </button>
+
+
+                    <a href="{{ url_for('faculty_recorded_lectures',
+                                        subject_id=subject.subject_id) }}"
+                       class="btn">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Question | Lex Mentora</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .header {
+            background: #111827;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        textarea,
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button,
+        .cancel-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .save-btn {
+            background: #111827;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #e5e7eb;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <h1>Lex Mentora</h1>
+    </div>
+
+    <a href="{{ url_for('faculty_logout') }}" class="logout">
+        Logout
+    </a>
+</header>
+
+<main class="container">
+
+    <div class="form-container">
+
+        <h2>Add Question</h2>
+
+        <p class="subtitle">
+            {{ test.subject_name }} •
+            {{ test.semester }} •
+            {{ test.test_title }}
+        </p>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label for="question">Question</label>
+
+                <textarea
+                    id="question"
+                    name="question"
+                    placeholder="Enter the question"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="option_a">Option A</label>
+
+                <input
+                    type="text"
+                    id="option_a"
+                    name="option_a"
+                    placeholder="Enter option A"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="option_b">Option B</label>
+
+                <input
+                    type="text"
+                    id="option_b"
+                    name="option_b"
+                    placeholder="Enter option B"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="option_c">Option C</label>
+
+                <input
+                    type="text"
+                    id="option_c"
+                    name="option_c"
+                    placeholder="Enter option C"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="option_d">Option D</label>
+
+                <input
+                    type="text"
+                    id="option_d"
+                    name="option_d"
+                    placeholder="Enter option D"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="correct_answer">
+                    Correct Answer
+                </label>
+
+                <select
+                    id="correct_answer"
+                    name="correct_answer"
+                    required
+                >
+                    <option value="">Select correct answer</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </div>
+
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Add Question
+                </button>
+
+                <a
+                    href="{{ url_for(
+                        'faculty_manage_mock_questions',
+                        test_id=test.test_id
+                    ) }}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

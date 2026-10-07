@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Internal Server Exception | Lex Mentora</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .error-page-wrapper {
+            min-height: calc(100vh - 140px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: #f4f6f9;
+        }
+
+        .error-card {
+            background: #ffffff;
+            border: 1px solid #e0e4eb;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(15, 29, 51, 0.08);
+            max-width: 620px;
+            width: 100%;
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .error-icon-circle {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px auto;
+            background: #fdf2d6;
+            border: 2px solid #f0d9a0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        .error-code-badge {
+            display: inline-block;
+            background: #fdecea;
+            color: #b42318;
+            border: 1px solid #f1c0bb;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .error-card h1 {
+            font-family: "Source Serif 4", Georgia, serif;
+            color: #0f1d33;
+            font-size: 28px;
+            margin: 0 0 14px 0;
+            font-weight: 700;
+        }
+
+        .error-card p.error-message {
+            color: #475467;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 28px 0;
+        }
+
+        .error-suggestions {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+            text-align: left;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-action {
+            background: #0f1d33;
+            color: #ffffff;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary-action:hover {
+            background: #b39350;
+            color: #0f1d33;
+        }
+
+        .btn-secondary-action {
+            background: #f4f6f9;
+            color: #15294a;
+            border: 1px solid #d0d7de;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .btn-secondary-action:hover {
+            background: #e2e8f0;
+            color: #0f1d33;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="faculty-top-nav">
+    <a href="{{ url_for('home') }}" class="faculty-logo">
+        Lex Mentora
+    </a>
+    <div class="faculty-nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        {% if session.get('student_id') %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        {% elif session.get('faculty_id') %}
+            <a href="{{ url_for('faculty_dashboard') }}">Dashboard</a>
+        {% elif session.get('admin_id') %}
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Sign In</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="error-page-wrapper">
+    <div class="error-card">
+        <div class="error-icon-circle">
+            🏛️
+        </div>
+
+        <span class="error-code-badge">Judicial Exception 500</span>
+
+        <h1>Deliberation Interrupted: Server Error</h1>
+
+        <p class="error-message">
+            The platform encountered an unexpected exception during execution. Our IT administration bench has been logged regarding this event.
+        </p>
+
+        <div class="error-suggestions">
+            <strong style="color: #15294a;">Recommended Next Steps:</strong>
+            <ul style="margin: 8px 0 0 0; padding-left: 20px;">
+                <li style="margin-bottom: 4px;">Refresh the page to re-attempt the transaction.</li>
+                <li style="margin-bottom: 4px;">Return to your main portal and re-open the module.</li>
+                <li>Contact platform administration if this issue recurs persistently.</li>
+            </ul>
+        </div>
+
+        <div class="error-actions">
+            <button type="button" onclick="location.reload()" class="btn-primary-action">
+                🔄 Retry / Refresh
+            </button>
+
+            {% if session.get('student_id') %}
+                <a href="{{ url_for('dashboard') }}" class="btn-secondary-action">
+                    📚 Dashboard
+                </a>
+            {% elif session.get('faculty_id') %}
+                <a href="{{ url_for('faculty_dashboard') }}" class="btn-secondary-action">
+                    👨‍🏫 Dashboard
+                </a>
+            {% elif session.get('admin_id') %}
+                <a href="{{ url_for('admin_dashboard') }}" class="btn-secondary-action">
+                    🛡️ Admin Console
+                </a>
+            {% else %}
+                <a href="{{ url_for('home') }}" class="btn-secondary-action">
+                    🏛️ Homepage
+                </a>
+            {% endif %}
+
+            <button type="button" onclick="history.back()" class="btn-secondary-action">
+                ← Go Back
+            </button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>
+        © 2026 <span>Lex Mentora</span> — Law Tutoring Institute. All rights reserved.
+    </p>
+</footer>
+
+</body>
+</html>

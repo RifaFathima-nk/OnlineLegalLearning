@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="home-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="home-navbar">
+
+        <div class="home-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Lex Mentora Logo">
+
+            <div class="home-logo-name">
+                Lex <span>Mentora</span>
+            </div>
+
+        </div>
+
+
+        <nav class="home-nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/about">About</a>
+
+            <a href="/contact">Contact</a>
+
+            <a href="/register">Register</a>
+
+            <a href="/login">Login</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= CONTACT CONTENT ================= -->
+
+    <main class="contact-container">
+
+        <div class="contact-header">
+
+            <h1>Contact Us</h1>
+
+            <p>
+                Have a question or need assistance?
+                We're here to help.
+            </p>
+
+        </div>
+
+
+        <div class="contact-content">
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info">
+
+                <h2>Get in Touch</h2>
+
+                <p>
+                    If you have any questions regarding the platform,
+                    learning resources, mock tests, or other academic
+                    services, feel free to contact us.
+                </p>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">✉</div>
+
+                    <div>
+                        <h3>Email</h3>
+                        <p>support@lexmentora.com</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">☎</div>
+
+                    <div>
+                        <h3>Phone</h3>
+                        <p>+91 XXXXX XXXXX</p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">⌖</div>
+
+                    <div>
+                        <h3>Location</h3>
+                        <p>Kerala, India</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+<!-- CONTACT FORM -->
+
+<div class="contact-form-card">
+
+    <h2>Send Us a Message</h2>
+
+    {% if success %}
+        <div class="success-message">
+            {{ success }}
+        </div>
+    {% endif %}
+
+    <form method="POST"
+          action="{{ url_for('contact') }}">
+
+        <label for="subject">
+            Subject
+        </label>
+
+        <input
+            type="text"
+            id="subject"
+            name="subject"
+            placeholder="Enter subject"
+            required
+        >
+
+        <label for="message">
+            Message
+        </label>
+
+        <textarea
+            id="message"
+            name="message"
+            placeholder="Write your message..."
+            rows="5"
+            required
+        ></textarea>
+
+        <button type="submit"
+                class="contact-submit">
+            Send Message
+        </button>
+
+    </form>
+
+</div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="home-footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+</html>

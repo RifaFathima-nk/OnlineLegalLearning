@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case-Based Legal Practice</title>
+</head>
+
+<body>
+
+    <h1>Case-Based Legal Practice</h1>
+
+    <hr>
+
+    {% if cases %}
+
+        {% for case in cases %}
+
+            <h2>{{ case.case_title }}</h2>
+
+            <p>
+                <strong>Subject:</strong>
+                {{ case.subject_name }}
+            </p>
+
+            <p>
+                {{ case.case_description }}
+            </p>
+
+            <a href="{{ url_for('case_questions', case_id=case.case_id) }}">
+                Start Practice
+            </a>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No case studies available.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</body>
+</html>

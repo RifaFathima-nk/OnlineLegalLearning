@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Question - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('faculty_dashboard') }}"
+       class="faculty-logo">
+        Lex Mentora
+    </a>
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('faculty_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('faculty_logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="faculty-case-page">
+
+    <div class="faculty-case-header">
+
+        <div>
+
+            <h1>Edit Question</h1>
+
+            <p>
+                Update the question and its options.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="faculty-case-card">
+
+        <form method="POST">
+
+            <label for="question">
+                Question
+            </label>
+
+            <textarea
+                id="question"
+                name="question"
+                rows="5"
+                required
+            >{{ question.question }}</textarea>
+
+
+            <label for="option_a">
+                Option A
+            </label>
+
+            <input
+                type="text"
+                id="option_a"
+                name="option_a"
+                value="{{ question.option_a }}"
+                required
+            >
+
+
+            <label for="option_b">
+                Option B
+            </label>
+
+            <input
+                type="text"
+                id="option_b"
+                name="option_b"
+                value="{{ question.option_b }}"
+                required
+            >
+
+
+            <label for="option_c">
+                Option C
+            </label>
+
+            <input
+                type="text"
+                id="option_c"
+                name="option_c"
+                value="{{ question.option_c }}"
+                required
+            >
+
+
+            <label for="option_d">
+                Option D
+            </label>
+
+            <input
+                type="text"
+                id="option_d"
+                name="option_d"
+                value="{{ question.option_d }}"
+                required
+            >
+
+
+            <label for="correct_answer">
+                Correct Answer
+            </label>
+
+            <select
+                id="correct_answer"
+                name="correct_answer"
+                required
+            >
+
+                <option value="A"
+                    {% if question.correct_answer == "A" %}selected{% endif %}>
+                    A
+                </option>
+
+                <option value="B"
+                    {% if question.correct_answer == "B" %}selected{% endif %}>
+                    B
+                </option>
+
+                <option value="C"
+                    {% if question.correct_answer == "C" %}selected{% endif %}>
+                    C
+                </option>
+
+                <option value="D"
+                    {% if question.correct_answer == "D" %}selected{% endif %}>
+                    D
+                </option>
+
+            </select>
+
+
+            <div>
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for(
+                    'manage_case_questions',
+                    case_id=question.case_id
+                ) }}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <a href="{{ url_for(
+        'manage_case_questions',
+        case_id=question.case_id
+    ) }}"
+       class="faculty-case-back">
+
+        ← Back to Questions
+
+    </a>
+
+</main>
+
+</body>
+
+</html>

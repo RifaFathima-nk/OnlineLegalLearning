@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Case Studies - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+     ========================================================= -->
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('faculty_dashboard') }}"
+       class="faculty-logo">
+
+        Lex Mentora
+
+    </a>
+
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('faculty_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('faculty_logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     MAIN CONTENT
+     ========================================================= -->
+
+<main class="faculty-case-page">
+
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+
+    <div class="faculty-case-header">
+
+        <div>
+
+            <h1>
+                Case Studies
+            </h1>
+
+            <p>
+                Manage legal case studies and practice
+                questions for students.
+            </p>
+
+        </div>
+
+
+        <!-- ADD CASE STUDY BUTTON -->
+
+        <a href="{{ url_for('add_case_study') }}"
+           class="faculty-add-case-btn">
+
+            + Add Case Study
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         CASE STUDIES LIST
+         ===================================================== -->
+
+    {% if cases %}
+
+        <div class="faculty-case-list">
+
+
+            {% for case in cases %}
+
+                <div class="faculty-case-card">
+
+
+                    <!-- CASE TITLE -->
+
+                    <h2>
+                        {{ case.case_title }}
+                    </h2>
+
+
+                    <!-- CASE DESCRIPTION -->
+
+                    <p>
+                        {{ case.case_description }}
+                    </p>
+
+
+
+                    <!-- =================================================
+                         CASE ACTION BUTTONS
+                         ================================================= -->
+
+                    <div class="case-study-actions">
+
+
+                        <!-- MANAGE QUESTIONS -->
+
+                        <a href="{{ url_for(
+                                    'manage_case_questions',
+                                    case_id=case.case_id
+                                ) }}"
+                           class="faculty-manage-btn">
+
+                            Manage Questions
+
+                        </a>
+
+
+
+                        <!-- DELETE CASE STUDY -->
+
+                        <a href="{{ url_for(
+                                    'delete_case_study',
+                                    case_id=case.case_id
+                                ) }}"
+                           class="faculty-delete-btn"
+                           onclick="return confirm(
+                               'Are you sure you want to delete this case study? All questions belonging to this case will also be deleted.'
+                           );">
+
+                            Delete
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+            {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- =================================================
+             NO CASE STUDIES
+             ================================================= -->
+
+        <div class="faculty-no-cases">
+
+
+            <div class="no-case-icon">
+                ⚖️
+            </div>
+
+
+            <h2>
+                No Case Studies Yet
+            </h2>
+
+
+            <p>
+                Create a case study to provide
+                practical legal learning for students.
+            </p>
+
+
+            <!-- ADD FIRST CASE STUDY -->
+
+            <a href="{{ url_for('add_case_study') }}"
+               class="faculty-add-case-btn">
+
+                + Add First Case Study
+
+            </a>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =====================================================
+         BACK TO DASHBOARD
+         ===================================================== -->
+
+    <a href="{{ url_for('faculty_dashboard') }}"
+       class="faculty-case-back">
+
+        ← Back to Dashboard
+
+    </a>
+
+
+</main>
+
+
+</body>
+
+</html>

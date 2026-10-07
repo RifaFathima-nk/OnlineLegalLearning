@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Subject - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-page">
+
+<header class="admin-header">
+
+    <div class="admin-logo">
+        ⚖ <span>Lex Mentora</span>
+    </div>
+
+    <div class="admin-header-right">
+
+        <span>Administrator</span>
+
+        <a href="{{ url_for('admin_subjects') }}"
+           class="admin-dashboard-btn">
+            ← Subjects
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="admin-logout">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="admin-container">
+
+    <div class="admin-welcome">
+
+        <div>
+
+            <h1>Edit Subject</h1>
+
+            <p>
+                Update the subject details in Lex Mentora.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <section class="admin-form-section">
+
+        <div class="admin-form-card">
+
+            <h2 class="admin-section-title">
+                Subject Details
+            </h2>
+
+
+            {% if error %}
+
+            <div class="form-error">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <form method="POST"
+                  action="{{ url_for('edit_subject', subject_id=subject.subject_id) }}">
+
+
+                <!-- SUBJECT NAME -->
+
+                <div class="form-group">
+
+                    <label for="subject_name">
+                        Subject Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject_name"
+                        name="subject_name"
+                        value="{{ subject.subject_name }}"
+                        placeholder="Enter subject name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Enter subject description"
+                    >{{ subject.description or '' }}</textarea>
+
+                </div>
+
+
+                <!-- SEMESTER -->
+
+                <div class="form-group">
+
+                    <label for="semester">
+                        Semester
+                    </label>
+
+                    <select
+                        id="semester"
+                        name="semester"
+                        required
+                    >
+
+                        <option value="">
+                            Select Semester
+                        </option>
+
+                        <option value="Semester 1"
+                            {% if subject.semester == 'Semester 1' %}selected{% endif %}>
+                            Semester 1
+                        </option>
+
+                        <option value="Semester 2"
+                            {% if subject.semester == 'Semester 2' %}selected{% endif %}>
+                            Semester 2
+                        </option>
+
+                        <option value="Semester 3"
+                            {% if subject.semester == 'Semester 3' %}selected{% endif %}>
+                            Semester 3
+                        </option>
+
+                        <option value="Semester 4"
+                            {% if subject.semester == 'Semester 4' %}selected{% endif %}>
+                            Semester 4
+                        </option>
+
+                        <option value="Semester 5"
+                            {% if subject.semester == 'Semester 5' %}selected{% endif %}>
+                            Semester 5
+                        </option>
+
+                        <option value="Semester 6"
+                            {% if subject.semester == 'Semester 6' %}selected{% endif %}>
+                            Semester 6
+                        </option>
+
+                        <option value="Semester 7"
+                            {% if subject.semester == 'Semester 7' %}selected{% endif %}>
+                            Semester 7
+                        </option>
+
+                        <option value="Semester 8"
+                            {% if subject.semester == 'Semester 8' %}selected{% endif %}>
+                            Semester 8
+                        </option>
+
+                        <option value="Semester 9"
+                            {% if subject.semester == 'Semester 9' %}selected{% endif %}>
+                            Semester 9
+                        </option>
+
+                        <option value="Semester 10"
+                            {% if subject.semester == 'Semester 10' %}selected{% endif %}>
+                            Semester 10
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-actions">
+
+                    <a href="{{ url_for('admin_subjects') }}"
+                       class="admin-cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="admin-submit-btn">
+                        Update Subject
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    © 2026 <span>Lex Mentora</span>. All Rights Reserved.
+
+</footer>
+
+</body>
+
+</html>

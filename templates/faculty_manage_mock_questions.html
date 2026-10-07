@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Questions | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .question-page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .question-header {
+            margin-bottom: 30px;
+        }
+
+        .question-header h1 {
+            color: #101e31;
+            margin-bottom: 8px;
+        }
+
+        .question-header p {
+            color: #666;
+        }
+
+        .question-actions {
+            margin-bottom: 30px;
+        }
+
+        .add-question-btn {
+            display: inline-block;
+            background: #101e31;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .add-question-btn:hover {
+            background: #1c304d;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-left: 5px solid #958351;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(16, 30, 49, 0.08);
+        }
+
+        .question-number {
+            color: #958351;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            color: #101e31;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .options {
+            margin-bottom: 18px;
+        }
+
+        .options p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .correct-answer {
+            color: #2e7d32;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .question-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            padding: 9px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .edit-btn {
+            background: #101e31;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #a33a3a;
+            color: white;
+        }
+
+        .no-questions {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(16, 30, 49, 0.08);
+        }
+
+        .back-link {
+            margin-top: 30px;
+        }
+
+        .back-link a {
+            color: #101e31;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <header class="header">
+
+        <div class="logo">
+            <h1>Lex Mentora</h1>
+        </div>
+
+        <a href="{{ url_for('faculty_logout') }}"
+           class="logout">
+            Logout
+        </a>
+
+    </header>
+
+
+    <main class="question-page">
+
+        <div class="question-header">
+
+            <h1>
+                {{ test.test_title }}
+            </h1>
+
+            <p>
+                {{ test.subject_name }} •
+                {{ test.semester }} •
+                Manage Questions
+            </p>
+
+        </div>
+
+
+        <div class="question-actions">
+
+            <a
+                href="{{ url_for(
+                    'faculty_add_mock_question',
+                    test_id=test.test_id
+                ) }}"
+                class="add-question-btn"
+            >
+                + Add Question
+            </a>
+
+        </div>
+
+
+        {% if questions %}
+
+            {% for question in questions %}
+
+            <div class="question-card">
+
+                <div class="question-number">
+                    Question {{ loop.index }}
+                </div>
+
+                <div class="question-text">
+                    {{ question.question }}
+                </div>
+
+                <div class="options">
+
+                    <p>
+                        <strong>A.</strong>
+                        {{ question.option_a }}
+                    </p>
+
+                    <p>
+                        <strong>B.</strong>
+                        {{ question.option_b }}
+                    </p>
+
+                    <p>
+                        <strong>C.</strong>
+                        {{ question.option_c }}
+                    </p>
+
+                    <p>
+                        <strong>D.</strong>
+                        {{ question.option_d }}
+                    </p>
+
+                </div>
+
+                <div class="correct-answer">
+
+                    Correct Answer:
+                    {{ question.correct_answer }}
+
+                </div>
+
+
+                <div class="question-buttons">
+
+                    <a
+                        href="{{ url_for(
+                            'faculty_edit_mock_question',
+                            test_id=test.test_id,
+                            question_id=question.question_id
+                        ) }}"
+                        class="edit-btn"
+                    >
+                        Edit
+                    </a>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'faculty_delete_mock_question',
+                            test_id=test.test_id,
+                            question_id=question.question_id
+                        ) }}"
+                        onsubmit="return confirm(
+                            'Are you sure you want to delete this question?'
+                        );"
+                    >
+
+                        <button
+                            type="submit"
+                            class="delete-btn"
+                        >
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="no-questions">
+
+                <h2>No Questions Added</h2>
+
+                <p>
+                    This mock test does not have any questions yet.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <div class="back-link">
+
+            <a href="{{ url_for(
+                'faculty_subject_mock_tests',
+                subject_id=test.subject_id
+            ) }}">
+                ← Back to Mock Tests
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

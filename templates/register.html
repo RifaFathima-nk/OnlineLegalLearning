@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Lex Mentora</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f7f9;
+            overflow: hidden;
+        }
+
+
+        /* =========================================
+           MAIN
+        ========================================= */
+
+        .lex-register-page {
+
+            width: 100%;
+            height: 100vh;
+
+            display: flex;
+
+            overflow: hidden;
+        }
+
+
+        /* =========================================
+           LEFT PANEL
+        ========================================= */
+
+        .lex-left {
+
+            width: 43%;
+            height: 100vh;
+
+            background: #0b1b3a;
+
+            color: white;
+
+            padding: 42px 55px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        /* DECORATIVE SHAPES */
+
+        .lex-left::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 430px;
+            height: 430px;
+
+            border: 1px solid rgba(194, 155, 59, 0.18);
+
+            transform: rotate(45deg);
+
+            right: -260px;
+            bottom: -150px;
+        }
+
+
+        .lex-left::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            border: 1px solid rgba(194, 155, 59, 0.12);
+
+            transform: rotate(45deg);
+
+            right: -190px;
+            bottom: -80px;
+        }
+
+
+        /* =========================================
+           LOGO
+        ========================================= */
+
+        .lex-brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .lex-brand img {
+
+            width: 68px;
+            height: 68px;
+
+            object-fit: contain;
+
+            background: white;
+
+            border-radius: 6px;
+        }
+
+
+        .lex-brand-name {
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 27px;
+
+            font-weight: normal;
+
+            letter-spacing: 1px;
+        }
+
+
+        .lex-brand-subtitle {
+
+            margin-top: 5px;
+
+            color: #c49b3b;
+
+            font-size: 12px;
+
+            letter-spacing: 2px;
+        }
+
+
+        /* =========================================
+           LEFT CONTENT
+        ========================================= */
+
+        .lex-left-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 470px;
+        }
+
+
+        .lex-left-content h1 {
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: clamp(32px, 3.2vw, 44px);
+
+            line-height: 1.25;
+
+            font-weight: normal;
+
+            margin-bottom: 20px;
+        }
+
+
+        .lex-left-content p {
+
+            color: #d2d9e7;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            max-width: 450px;
+        }
+
+
+        /* =========================================
+           LEFT FOOTER
+        ========================================= */
+
+        .lex-tagline {
+
+            position: relative;
+
+            z-index: 2;
+
+            color: #91a0bd;
+
+            font-size: 12px;
+
+            letter-spacing: 2px;
+        }
+
+
+        /* =========================================
+           RIGHT PANEL
+        ========================================= */
+
+        .lex-right {
+
+            width: 57%;
+            height: 100vh;
+
+            background: #f7f8fa;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px 70px;
+
+            overflow-y: auto;
+        }
+
+
+        /* =========================================
+           REGISTER BOX
+        ========================================= */
+
+        .lex-register-box {
+
+            width: 100%;
+
+            max-width: 570px;
+
+            padding: 10px 0;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .lex-portal {
+
+            color: #bd9639;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .lex-register-box h1 {
+
+            color: #071936;
+
+            font-size: clamp(30px, 3vw, 38px);
+
+            line-height: 1.15;
+
+            margin-bottom: 8px;
+        }
+
+
+        .lex-description {
+
+            color: #68748a;
+
+            font-size: 16px;
+
+            line-height: 1.5;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================================
+           FORM
+        ========================================= */
+
+        .lex-form-group {
+
+            margin-bottom: 14px;
+        }
+
+
+        .lex-form-group label {
+
+            display: block;
+
+            color: #071936;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            margin-bottom: 6px;
+        }
+
+
+        .lex-form-group input,
+        .lex-form-group select {
+
+            width: 100%;
+
+            height: 49px;
+
+            border: 1px solid #d1d6df;
+
+            border-radius: 8px;
+
+            background: white;
+
+            padding: 0 17px;
+
+            font-size: 16px;
+
+            color: #071936;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+
+        .lex-form-group input::placeholder {
+
+            color: #a3adbd;
+        }
+
+
+        .lex-form-group input:focus,
+        .lex-form-group select:focus {
+
+            border-color: #bd9639;
+
+            box-shadow:
+                0 0 0 3px rgba(189, 150, 57, 0.12);
+        }
+
+
+        /* =========================================
+           TWO COLUMN ROW
+        ========================================= */
+
+        .lex-form-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+
+        /* =========================================
+           BUTTON
+        ========================================= */
+
+        .lex-register-button {
+
+            width: 100%;
+
+            height: 53px;
+
+            margin-top: 7px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #081936;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .lex-register-button:hover {
+
+            background: #bd9639;
+        }
+
+
+        /* =========================================
+           DIVIDER
+        ========================================= */
+
+        .lex-divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            margin: 20px 0;
+
+            color: #8a94a5;
+
+            font-size: 14px;
+        }
+
+
+        .lex-divider::before,
+        .lex-divider::after {
+
+            content: "";
+
+            height: 1px;
+
+            background: #e0e3e8;
+
+            flex: 1;
+        }
+
+
+        /* =========================================
+           LOGIN
+        ========================================= */
+
+        .lex-login-text {
+
+            text-align: center;
+
+            color: #68748a;
+
+            font-size: 15px;
+        }
+
+
+        .lex-login-text a {
+
+            color: #071936;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+
+        .lex-login-text a:hover {
+
+            color: #bd9639;
+        }
+
+
+        /* =========================================
+           HOME
+        ========================================= */
+
+        .lex-home {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #68748a;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        .lex-home:hover {
+
+            color: #bd9639;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            body {
+
+                overflow: auto;
+            }
+
+
+            .lex-register-page {
+
+                height: auto;
+
+                min-height: 100vh;
+
+                flex-direction: column;
+
+                overflow: visible;
+            }
+
+
+            .lex-left {
+
+                width: 100%;
+
+                height: auto;
+
+                min-height: 320px;
+
+                padding: 35px 30px;
+            }
+
+
+            .lex-right {
+
+                width: 100%;
+
+                height: auto;
+
+                min-height: 700px;
+
+                padding: 40px 25px;
+
+                overflow: visible;
+            }
+
+
+            .lex-form-row {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        /* =========================================
+           SMALL LAPTOP
+        ========================================= */
+
+        @media (max-height: 700px) and (min-width: 901px) {
+
+            .lex-left {
+
+                padding: 28px 45px;
+            }
+
+
+            .lex-brand img {
+
+                width: 55px;
+                height: 55px;
+            }
+
+
+            .lex-brand-name {
+
+                font-size: 23px;
+            }
+
+
+            .lex-left-content h1 {
+
+                font-size: 31px;
+
+                margin-bottom: 14px;
+            }
+
+
+            .lex-left-content p {
+
+                font-size: 14px;
+            }
+
+
+            .lex-right {
+
+                padding: 20px 55px;
+            }
+
+
+            .lex-portal {
+
+                margin-bottom: 7px;
+            }
+
+
+            .lex-register-box h1 {
+
+                font-size: 30px;
+            }
+
+
+            .lex-description {
+
+                margin-bottom: 18px;
+
+                font-size: 14px;
+            }
+
+
+            .lex-form-group {
+
+                margin-bottom: 10px;
+            }
+
+
+            .lex-form-group input,
+            .lex-form-group select {
+
+                height: 43px;
+
+                font-size: 14px;
+            }
+
+
+            .lex-register-button {
+
+                height: 47px;
+            }
+
+
+            .lex-divider {
+
+                margin: 14px 0;
+            }
+
+
+            .lex-home {
+
+                margin-top: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="lex-register-page">
+
+
+    <!-- =========================================
+         LEFT SIDE
+    ========================================== -->
+
+    <section class="lex-left">
+
+
+        <!-- BRAND -->
+
+        <div class="lex-brand">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="Lex Mentora Logo">
+
+            <div>
+
+                <div class="lex-brand-name">
+                    Lex Mentora
+                </div>
+
+                <div class="lex-brand-subtitle">
+                    LAW TUTORING WEBSITE
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="lex-left-content">
+
+            <h1>
+                Begin your journey
+                in legal education.
+            </h1>
+
+            <p>
+                Create your student account and
+                access courses, case studies,
+                learning materials, and exam
+                preparation resources.
+            </p>
+
+        </div>
+
+
+        <!-- TAGLINE -->
+
+        <div class="lex-tagline">
+
+            LEARN LAW · THINK LAW · EXCEL
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         RIGHT SIDE
+    ========================================== -->
+
+    <section class="lex-right">
+
+
+        <div class="lex-register-box">
+
+
+            <div class="lex-portal">
+                STUDENT PORTAL
+            </div>
+
+
+            <h1>
+                Create your account
+            </h1>
+
+
+            <p class="lex-description">
+                Register to start your legal learning journey.
+            </p>
+
+            {% if error %}
+            <div style="background: #fde8e8; border: 1px solid #f8b4b4; border-left: 4px solid #e02424; color: #9b1c1c; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 14px; font-weight: 500;">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            {% if success %}
+            <div style="background: #def7ec; border: 1px solid #bcf0da; border-left: 4px solid #0e9f6e; color: #03543f; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 14px; font-weight: 500;">
+                {{ success }}
+            </div>
+            {% endif %}
+
+            <!-- =========================================
+                 REGISTRATION FORM
+            ========================================== -->
+
+            <form
+                method="POST"
+                onsubmit="return validateRegistration()">
+
+
+                <!-- FULL NAME -->
+
+                <div class="lex-form-group">
+
+                    <label for="name">
+                        Full name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ form_data.name if form_data else '' }}"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="lex-form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ form_data.email if form_data else '' }}"
+                        placeholder="you@example.com"
+                        required>
+
+                </div>
+
+
+                <!-- PHONE + SEMESTER -->
+
+                <div class="lex-form-row">
+
+
+                    <!-- PHONE -->
+
+                    <div class="lex-form-group">
+
+                        <label for="phone">
+                            Phone number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value="{{ form_data.phone if form_data else '' }}"
+                            placeholder="Enter phone number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required>
+
+                    </div>
+
+
+                    <!-- SEMESTER -->
+
+                    <div class="lex-form-group">
+
+                        <label for="semester">
+                            Semester
+                        </label>
+
+                        <select
+                            id="semester"
+                            name="semester"
+                            required>
+
+                            <option value="">
+                                Select semester
+                            </option>
+
+                            {% for sem_num in range(1, 11) %}
+                                {% set sem_val = 'Semester ' ~ sem_num %}
+                                <option value="{{ sem_val }}" {% if form_data and form_data.semester == sem_val %}selected{% endif %}>
+                                    {{ sem_val }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="lex-form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="6"
+                        required>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="lex-form-group">
+
+                    <label for="confirm_password">
+                        Confirm password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Re-enter your password"
+                        minlength="6"
+                        required>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="lex-register-button">
+
+                    Create Account
+
+                </button>
+
+
+            </form>
+
+
+            <!-- DIVIDER -->
+
+            <div class="lex-divider">
+
+                <span>or</span>
+
+            </div>
+
+
+            <!-- LOGIN -->
+
+            <p class="lex-login-text">
+
+                Already have an account?
+
+                <a href="{{ url_for('login') }}">
+                    Sign in here
+                </a>
+
+            </p>
+
+
+            <!-- HOME -->
+
+            <a
+                href="{{ url_for('home') }}"
+                class="lex-home">
+
+                ← Back to Home
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+
+<script>
+
+function validateRegistration() {
+
+    const password =
+        document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirm_password").value;
+
+    const phone =
+        document.getElementById("phone").value;
+
+
+    /* Check phone number */
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+
+        alert("Please enter a valid 10-digit phone number.");
+
+        return false;
+    }
+
+
+    /* Check password */
+
+    if (password.length < 6) {
+
+        alert("Password must contain at least 6 characters.");
+
+        return false;
+    }
+
+
+    /* Check password confirmation */
+
+    if (password !== confirmPassword) {
+
+        alert("Passwords do not match.");
+
+        return false;
+    }
+
+
+    return true;
+}
+
+</script>
+
+
+</body>
+
+</html>

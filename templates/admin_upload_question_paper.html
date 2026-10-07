@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Question Paper | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="admin-page">
+
+<header class="admin-header">
+
+    <div class="admin-logo">
+        ⚖ <span>Lex Mentora</span>
+    </div>
+
+    <div class="admin-header-right">
+
+        <span class="admin-name">
+            👨‍💼 {{ session.get('admin_name', 'Admin') }}
+        </span>
+
+        <a href="{{ url_for('admin_question_papers') }}"
+           class="admin-dashboard-btn">
+            ← Question Papers
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="admin-logout">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="admin-container">
+
+    <div class="admin-welcome">
+
+        <div>
+            <h1>Upload Question Paper</h1>
+
+            <p>
+                Add a new previous year question paper to the student resource repository.
+            </p>
+        </div>
+
+    </div>
+
+
+    <section class="admin-form-section">
+
+        <div class="admin-form-card">
+
+            <h2 class="admin-section-title">
+                Question Paper Details
+            </h2>
+
+            {% if error %}
+            <div class="form-error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="form-group">
+
+                    <label for="subject_id">
+                        Subject
+                    </label>
+
+                    <select id="subject_id" name="subject_id" required>
+                        <option value="">-- Select Subject --</option>
+                        {% for subject in subjects %}
+                            <option value="{{ subject.subject_id }}">
+                                {{ subject.subject_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="year">
+                        Examination Year
+                    </label>
+
+                    <input type="number"
+                           id="year"
+                           name="year"
+                           min="2000"
+                           max="2100"
+                           value="2025"
+                           placeholder="e.g. 2024"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="semester">
+                        Semester
+                    </label>
+
+                    <select id="semester" name="semester" required>
+                        <option value="">-- Select Semester --</option>
+                        {% for s in range(1, 11) %}
+                            <option value="Semester {{ s }}">Semester {{ s }}</option>
+                        {% endfor %}
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="paper_title">
+                        Paper Title / Description
+                    </label>
+
+                    <input type="text"
+                           id="paper_title"
+                           name="paper_title"
+                           placeholder="e.g. Constitutional Law - End Semester 2024"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="file">
+                        Question Paper PDF File
+                    </label>
+
+                    <input type="file"
+                           id="file"
+                           name="file"
+                           accept=".pdf"
+                           required>
+
+                </div>
+
+                <div class="form-actions" style="margin-top: 25px; display: flex; gap: 15px;">
+
+                    <button type="submit" class="admin-submit-btn">
+                        Upload Question Paper
+                    </button>
+
+                    <a href="{{ url_for('admin_question_papers') }}" class="admin-back-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    © 2026 <span>Lex Mentora</span>. All Rights Reserved.
+
+</footer>
+
+</body>
+</html>

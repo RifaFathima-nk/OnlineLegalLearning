@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Subject Management - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="admin-page">
+
+
+<!-- ---------------- ADMIN HEADER ---------------- -->
+
+<header class="admin-header">
+
+    <div class="admin-logo">
+        ⚖ <span>Lex Mentora</span>
+    </div>
+
+    <div class="admin-header-right">
+
+        <span>Administrator</span>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="admin-dashboard-btn">
+            ← Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="admin-logout">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ---------------- SUBJECT MANAGEMENT ---------------- -->
+
+<main class="admin-container">
+
+    <div class="admin-welcome">
+
+        <div>
+
+            <h1>Subject Management</h1>
+
+            <p>
+                Manage the subjects available on Lex Mentora.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('add_subject') }}"
+           class="admin-add-btn">
+            + Add Subject
+        </a>
+
+    </div>
+
+
+    <!-- ---------------- SUBJECT TABLE ---------------- -->
+
+    <section class="admin-table-section">
+
+        <div class="admin-table-card">
+
+            <h2>All Subjects</h2>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Subject Name</th>
+
+                            <th>Description</th>
+
+                            <th>Semester</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for subject in subjects %}
+
+                        <tr>
+
+                            <td>
+                                {{ subject.subject_id }}
+                            </td>
+
+
+                            <td>
+                                <strong>
+                                    {{ subject.subject_name }}
+                                </strong>
+                            </td>
+
+
+                            <td>
+                                {{ subject.description or 'No description' }}
+                            </td>
+
+
+                            <td>
+                                {{ subject.semester or '-' }}
+                            </td>
+
+
+                            <!-- ---------------- STATUS ---------------- -->
+
+                            <td>
+
+                                {% if subject.status == 'Active' %}
+
+                                    <span class="status-badge active">
+                                        Active
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge inactive">
+                                        Inactive
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ---------------- ACTION ---------------- -->
+
+                            <td>
+
+                                <!-- EDIT -->
+
+                                <a href="{{ url_for('edit_subject', subject_id=subject.subject_id) }}"
+                                   class="admin-action-btn">
+                                    Edit
+                                </a>
+
+
+                                <!-- ACTIVATE / DEACTIVATE -->
+
+                                {% if subject.status == 'Active' %}
+
+                                    <a href="{{ url_for('deactivate_subject', subject_id=subject.subject_id) }}"
+                                       class="admin-action-btn deactivate"
+                                       onclick="return confirm('Are you sure you want to deactivate this subject?');">
+                                        Deactivate
+                                    </a>
+
+                                {% else %}
+
+                                    <a href="{{ url_for('activate_subject', subject_id=subject.subject_id) }}"
+                                       class="admin-action-btn activate"
+                                       onclick="return confirm('Are you sure you want to activate this subject?');">
+                                        Activate
+                                    </a>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                style="text-align:center;">
+
+                                No subjects found.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ---------------- FOOTER ---------------- -->
+
+<footer class="footer">
+
+    © 2026 <span>Lex Mentora</span>.
+    All Rights Reserved.
+
+</footer>
+
+
+</body>
+</html>

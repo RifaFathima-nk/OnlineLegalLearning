@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Previous Question Papers - {{ subject.subject_name }}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="faculty-subject-header">
+
+        <div class="faculty-subject-logo">
+            ⚖ <span>Lex Mentora</span>
+        </div>
+
+
+        <a href="{{ url_for('faculty_subject', subject_id=subject.subject_id) }}"
+           class="faculty-back-btn">
+
+            ← Back to Subject
+
+        </a>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="faculty-subject-container">
+
+
+        <!-- SUBJECT INFORMATION -->
+
+        <div class="faculty-subject-info">
+
+            <div class="subject-icon-large">
+                📄
+            </div>
+
+
+            <div>
+
+                <h1>
+                    Previous Question Papers
+                </h1>
+
+                <p>
+                    {{ subject.subject_name }}
+                    • {{ subject.semester }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD PAPER BUTTON -->
+
+        <div style="margin-top: 25px;">
+
+            <a href="{{ url_for(
+                'add_previous_question_paper',
+                subject_id=subject.subject_id
+            ) }}"
+               class="btn btn-gold">
+
+                + Add Question Paper
+
+            </a>
+
+        </div>
+
+
+        <!-- AVAILABLE PAPERS -->
+
+        <h2 class="faculty-section-title">
+
+            Available Question Papers
+
+        </h2>
+
+
+        {% if papers %}
+
+            <div class="question-paper-list">
+
+
+                {% for paper in papers %}
+
+
+                    <!-- ================= PAPER CARD ================= -->
+
+                    <div class="question-paper-card">
+
+
+                        <!-- ICON -->
+
+                        <div class="question-paper-icon">
+
+                            📄
+
+                        </div>
+
+
+                        <!-- CONTENT -->
+
+                        <div class="question-paper-content">
+
+
+                            <h3>
+                                {{ paper.paper_title }}
+                            </h3>
+
+
+                            <p>
+
+                                Year:
+                                {{ paper.year }}
+
+                            </p>
+
+
+                            <p>
+
+                                Semester:
+                                {{ paper.semester }}
+
+                            </p>
+
+
+                            <!-- ACTIONS -->
+
+                            <div class="question-paper-actions">
+
+
+                                {% if paper.file_path %}
+
+                                    <a href="{{ url_for(
+                                        'uploaded_file',
+                                        filename=paper.file_path
+                                    ) }}"
+                                       target="_blank"
+                                       class="question-paper-view-btn">
+
+                                        👁 View Paper
+
+                                    </a>
+
+                                {% endif %}
+
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'delete_previous_question_paper',
+                                          subject_id=subject.subject_id,
+                                          paper_id=paper.paper_id
+                                      ) }}"
+                                      onsubmit="return confirm('Are you sure you want to delete this question paper?');">
+
+
+                                    <button type="submit"
+                                            class="question-paper-delete-btn">
+
+                                        🗑 Delete
+
+                                    </button>
+
+
+                                </form>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- ================= NO PAPERS ================= -->
+
+            <div class="no-materials">
+
+
+                <div class="management-icon">
+
+                    📄
+
+                </div>
+
+
+                <h3>
+
+                    No Question Papers Yet
+
+                </h3>
+
+
+                <p>
+
+                    You haven't added any previous question papers
+                    for this subject yet.
+
+                </p>
+
+
+                <br>
+
+
+                <a href="{{ url_for(
+                    'add_previous_question_paper',
+                    subject_id=subject.subject_id
+                ) }}"
+                   class="btn btn-gold">
+
+                    + Add Your First Question Paper
+
+                </a>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

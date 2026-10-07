@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ subject.subject_name }} - Faculty | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="faculty-subject-header">
+
+        <div class="faculty-subject-logo">
+            ⚖ <span>Lex Mentora</span>
+        </div>
+
+        <a href="{{ url_for('faculty_dashboard') }}"
+           class="faculty-back-btn">
+
+            ← Dashboard
+
+        </a>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="faculty-subject-container">
+
+        <!-- SUBJECT INFORMATION -->
+
+        <section class="faculty-subject-info">
+
+            <div class="subject-icon-large">
+                ⚖
+            </div>
+
+            <div>
+
+                <h1>
+                    {{ subject.subject_name }}
+                </h1>
+
+                <p>
+                    {{ subject.semester }}
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MANAGEMENT OPTIONS -->
+
+        <h2 class="faculty-section-title">
+            Manage Subject
+        </h2>
+
+
+        <div class="faculty-management-grid">
+
+
+            <!-- STUDY MATERIALS -->
+
+            <a href="{{ url_for('faculty_study_materials', subject_id=subject.subject_id) }}"
+               class="faculty-management-card">
+
+                <div class="management-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Study Materials
+                </h3>
+
+                <p>
+                    Upload and manage notes, PDFs,
+                    and other study resources.
+                </p>
+
+            </a>
+
+
+            <!-- RECORDED LECTURES -->
+
+            <a href="{{ url_for('faculty_recorded_lectures', subject_id=subject.subject_id) }}"
+               class="faculty-management-card">
+
+                <div class="management-icon">
+                    🎥
+                </div>
+
+                <h3>
+                    Recorded Lectures
+                </h3>
+
+                <p>
+                    Add and manage recorded
+                    lecture videos for students.
+                </p>
+
+            </a>
+
+
+            <!-- ANNOUNCEMENTS -->
+
+            <a href="{{ url_for('faculty_announcements', subject_id=subject.subject_id) }}"
+               class="faculty-management-card">
+
+                <div class="management-icon">
+                    📢
+                </div>
+
+                <h3>
+                    Announcements
+                </h3>
+
+                <p>
+                    Create important announcements
+                    for your students.
+                </p>
+
+            </a>
+
+            <!-- PREVIOUS YEAR QUESTION PAPERS -->
+
+        <a href="{{ url_for('faculty_previous_question_papers',
+                            subject_id=subject.subject_id) }}"
+           class="faculty-management-card">
+
+            <div class="management-icon">
+        📄
+            </div>
+
+            <h3>
+                Previous Year Papers
+            </h3>
+
+            <p>
+            Upload and manage previous year
+            question papers for students.
+            </p>
+
+        </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+</html>

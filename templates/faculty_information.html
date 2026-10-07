@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Information - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('dashboard') }}" class="faculty-logo">
+        Lex Mentora
+    </a>
+
+    <div class="faculty-nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('faculty_information') }}">Faculty</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+</nav>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="faculty-info-page">
+
+    <div class="faculty-info-header">
+
+        <h1>Faculty Information</h1>
+
+        <p>
+            Meet our faculty members and view the subjects they handle.
+        </p>
+
+    </div>
+
+
+    {% if faculty %}
+
+    <div class="faculty-info-grid">
+
+        {% for member in faculty %}
+
+        <div class="faculty-info-card">
+
+            <div class="faculty-card-top">
+
+                <div class="faculty-avatar">
+                    👨‍🏫
+                </div>
+
+                <div class="faculty-details">
+
+                    <h2>{{ member.name }}</h2>
+
+                    {% if member.qualification %}
+                    <p>
+                        <strong>Qualification:</strong>
+                        {{ member.qualification }}
+                    </p>
+                    {% endif %}
+
+                    {% if member.department %}
+                    <p>
+                        <strong>Department:</strong>
+                        {{ member.department }}
+                    </p>
+                    {% endif %}
+
+                    {% if member.email %}
+                    <p>
+                        <strong>Email:</strong>
+                        {{ member.email }}
+                    </p>
+                    {% endif %}
+
+                    {% if member.phone %}
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ member.phone }}
+                    </p>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            {% if member.subjects %}
+
+            <div class="faculty-subjects">
+
+                <h3>Subjects Handled</h3>
+
+                <ul>
+
+                    {% for subject in member.subjects %}
+
+                    <li>
+
+                        <span>
+                            {{ subject.subject_name }}
+                        </span>
+
+                        <small>
+                            {{ subject.semester }}
+                        </small>
+
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-faculty">
+
+        <h2>No Faculty Information Available</h2>
+
+        <p>
+            Faculty information will be available here once faculty members are added.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 Lex Mentora. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

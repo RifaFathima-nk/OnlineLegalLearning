@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Announcements | Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+
+        <div class="admin-logo">
+            ⚖ <span>Lex Mentora</span>
+        </div>
+
+        <div class="admin-header-right">
+
+            <span class="admin-name">
+                👨‍💼 Admin
+            </span>
+
+            <a href="{{ url_for('admin_logout') }}"
+               class="admin-logout">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+
+            <div>
+
+                <h1>
+                    Announcements
+                </h1>
+
+                <p>
+                    View all academic announcements.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <h2 class="admin-section-title">
+            All Announcements
+        </h2>
+    <div style="margin-bottom: 25px;">
+
+        <a href="{{ url_for('create_admin_announcement') }}"
+        class="btn">
+
+        + Create Announcement
+
+        </a>
+
+    </div>
+
+        {% if announcements %}
+
+            <div class="admin-management-grid">
+
+{% for announcement in announcements %}
+
+    <div class="admin-management-card">
+
+        <div class="admin-management-icon">
+            📢
+        </div>
+
+        <h3>
+            {{ announcement.title }}
+        </h3>
+
+        <p>
+            {{ announcement.description }}
+        </p>
+
+        <p>
+            <strong>Subject:</strong>
+            {{ announcement.subject_name }}
+        </p>
+
+        <p>
+            <strong>Semester:</strong>
+            {{ announcement.semester }}
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+
+            {% if announcement.date %}
+                {{ announcement.date }}
+            {% else %}
+                Not specified
+            {% endif %}
+
+        </p>
+
+        <p>
+            <strong>Posted By:</strong>
+            {{ announcement.posted_by }}
+        </p>
+
+        <!-- DELETE BUTTON -->
+        <a href="{{ url_for('admin_delete_announcement',
+                            notice_id=announcement.notice_id) }}"
+           class="btn"
+           onclick="return confirm('Are you sure you want to delete this announcement?');">
+
+            Delete Announcement
+
+        </a>
+
+    </div>
+
+{% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="admin-management-card">
+
+                <div class="admin-management-icon">
+                    📢
+                </div>
+
+                <h3>
+                    No Announcements
+                </h3>
+
+                <p>
+                    There are currently no announcements available.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <div style="margin-top: 30px;">
+            
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="btn">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+</body>
+
+</html>

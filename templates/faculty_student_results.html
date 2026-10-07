@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Results - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('faculty_dashboard') }}"
+       class="faculty-logo">
+
+        Lex Mentora
+
+    </a>
+
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('faculty_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('faculty_logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="faculty-results-page">
+
+
+    <div class="faculty-results-header">
+
+        <div class="results-icon">
+            📊
+        </div>
+
+        <h1>
+            Student Results
+        </h1>
+
+        <p>
+            View mock test results of students
+            from your assigned subjects.
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         RESULTS
+    ========================= -->
+
+    {% if results %}
+
+        <div class="faculty-results-table-container">
+
+            <table class="faculty-results-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Student
+                        </th>
+
+                        <th>
+                            Semester
+                        </th>
+
+                        <th>
+                            Subject
+                        </th>
+
+                        <th>
+                            Mock Test
+                        </th>
+
+                        <th>
+                            Score
+                        </th>
+
+                        <th>
+                            Attempted On
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for result in results %}
+
+                        <tr>
+
+                            <td>
+                                {{ result.student_name }}
+                            </td>
+
+
+                            <td>
+                                {{ result.student_semester }}
+                            </td>
+
+
+                            <td>
+                                {{ result.subject_name }}
+                            </td>
+
+
+                            <td>
+                                {{ result.test_title }}
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    {{ result.score }}
+                                    /
+                                    {{ result.total_marks }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+                                {{ result.attempted_at }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- =========================
+             EMPTY STATE
+        ========================= -->
+
+        <div class="no-faculty-results">
+
+            <div class="no-results-icon">
+                📊
+            </div>
+
+            <h2>
+                No Student Results Available
+            </h2>
+
+            <p>
+                Students have not attempted any mock tests
+                from your assigned subjects yet.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         BACK BUTTON
+    ========================= -->
+
+    <div class="faculty-results-back">
+
+        <a href="{{ url_for('faculty_dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026
+        <span>Lex Mentora</span>
+        — Law Tutoring Institute
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

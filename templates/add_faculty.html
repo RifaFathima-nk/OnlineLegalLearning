@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Faculty - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="admin-page">
+
+
+<!-- ---------------- ADMIN HEADER ---------------- -->
+
+<header class="admin-header">
+
+    <div class="admin-logo">
+        ⚖ <span>Lex Mentora</span>
+    </div>
+
+    <div class="admin-header-right">
+
+        <span>Administrator</span>
+
+        <a href="{{ url_for('admin_faculty') }}"
+           class="admin-dashboard-btn">
+            ← Faculty Management
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="admin-logout">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ---------------- ADD FACULTY FORM ---------------- -->
+
+<main class="admin-container">
+
+    <div class="admin-welcome">
+
+        <div>
+
+            <h1>Add Faculty</h1>
+
+            <p>
+                Create a new faculty account for Lex Mentora.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <section class="faculty-form-section">
+
+        <div class="faculty-form-card">
+
+            <h2>Faculty Information</h2>
+
+            <p class="form-description">
+                Enter the faculty member's details below.
+            </p>
+
+
+            <!-- ---------------- ERROR MESSAGE ---------------- -->
+
+            {% if error %}
+
+            <div class="form-error">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- ---------------- FACULTY FORM ---------------- -->
+
+            <form method="POST"
+                  action="{{ url_for('add_faculty') }}">
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter faculty name"
+                        value="{{ request.form.get('name', '') }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- QUALIFICATION -->
+
+                <div class="form-group">
+
+                    <label for="qualification">
+                        Qualification
+                    </label>
+
+                    <input
+                        type="text"
+                        id="qualification"
+                        name="qualification"
+                        placeholder="Example: LLM, PhD"
+                        value="{{ request.form.get('qualification', '') }}"
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter faculty email"
+                        value="{{ request.form.get('email', '') }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter phone number"
+                        maxlength="15"
+                        value="{{ request.form.get('phone', '') }}"
+                    >
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="form-group">
+
+                    <label for="department">
+                        Department
+                    </label>
+
+                    <input
+                        type="text"
+                        id="department"
+                        name="department"
+                        placeholder="Example: Law"
+                        value="{{ request.form.get('department', '') }}"
+                    >
+
+                </div>
+
+
+                <!-- ---------------- BUTTONS ---------------- -->
+
+                <div class="faculty-form-actions">
+
+                    <a href="{{ url_for('admin_faculty') }}"
+                       class="admin-cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="admin-add-btn">
+                        + Add Faculty
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ---------------- FOOTER ---------------- -->
+
+<footer class="footer">
+
+    © 2026 <span>Lex Mentora</span>. All Rights Reserved.
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ test.test_title }} - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo-section">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Lex Mentora Logo">
+
+            <div class="logo-name">
+                Lex <span>Mentora</span>
+            </div>
+
+        </div>
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('mock_tests') }}">
+                Mock Tests
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- TEST CONTENT -->
+
+    <main class="mock-test-container">
+
+        <div class="mock-test-header">
+
+            <h1>
+                {{ test.test_title }}
+            </h1>
+
+            <div class="test-details" style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+
+                <span>
+                    <strong>Total Marks:</strong>
+                    {{ test.total_marks }}
+                </span>
+
+                <span>
+                    <strong>Duration:</strong>
+                    {{ test.duration }} minutes
+                </span>
+
+                <div id="test-timer" style="background: #0b1b3a; color: #f59e0b; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid #c49b3b;">
+                    <span>⏱ Time Left:</span>
+                    <span id="timer-display" style="font-family: monospace; font-size: 18px;">--:--</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTIONS -->
+
+        <form id="mockTestForm" method="POST" onsubmit="return confirmSubmission(event)">
+
+            {% for question in questions %}
+
+                <div class="question-card">
+
+                    <h3>
+                        {{ loop.index }}.
+                        {{ question.question }}
+                    </h3>
+
+
+                    <label class="option">
+
+                        <input type="radio"
+                               name="question_{{ question.question_id }}"
+                               value="A"
+                               required>
+
+                        <span>
+                            A. {{ question.option_a }}
+                        </span>
+
+                    </label>
+
+
+                    <label class="option">
+
+                        <input type="radio"
+                               name="question_{{ question.question_id }}"
+                               value="B">
+
+                        <span>
+                            B. {{ question.option_b }}
+                        </span>
+
+                    </label>
+
+
+                    <label class="option">
+
+                        <input type="radio"
+                               name="question_{{ question.question_id }}"
+                               value="C">
+
+                        <span>
+                            C. {{ question.option_c }}
+                        </span>
+
+                    </label>
+
+
+                    <label class="option">
+
+                        <input type="radio"
+                               name="question_{{ question.question_id }}"
+                               value="D">
+
+                        <span>
+                            D. {{ question.option_d }}
+                        </span>
+
+                    </label>
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- SUBMIT -->
+
+            <div class="mock-test-actions">
+
+                <button type="submit"
+                        class="btn btn-gold">
+
+                    Submit Test
+
+                </button>
+
+                <a href="{{ url_for('mock_tests') }}"
+                   class="back-test">
+
+                    Back to Mock Tests
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+    <script>
+    let totalSeconds = parseInt("{{ test.duration }}") * 60;
+    if (isNaN(totalSeconds) || totalSeconds <= 0) {
+        totalSeconds = 30 * 60;
+    }
+
+    let isSubmitting = false;
+
+    function updateTimer() {
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        const formatted = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+
+        const display = document.getElementById("timer-display");
+        const timerBox = document.getElementById("test-timer");
+        if (display) {
+            display.textContent = formatted;
+        }
+
+        if (totalSeconds <= 120 && timerBox) {
+            timerBox.style.background = "#e53e3e";
+            timerBox.style.color = "#ffffff";
+        }
+
+        if (totalSeconds <= 0) {
+            clearInterval(timerInterval);
+            isSubmitting = true;
+            alert("Time is up! Your answers are being submitted automatically.");
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.removeAttribute('required'));
+            document.getElementById("mockTestForm").submit();
+        } else {
+            totalSeconds--;
+        }
+    }
+
+    const timerInterval = setInterval(updateTimer, 1000);
+    updateTimer();
+
+    function confirmSubmission(e) {
+        if (isSubmitting) return true;
+        const answeredCount = document.querySelectorAll('input[type="radio"]:checked').length;
+        const totalQuestions = {{ questions|length }};
+        const confirmMsg = `You have answered ${answeredCount} of ${totalQuestions} questions.\nAre you sure you want to submit your mock test?`;
+        if (!confirm(confirmMsg)) {
+            if (e) e.preventDefault();
+            return false;
+        }
+        isSubmitting = true;
+        return true;
+    }
+    </script>
+
+</body>
+
+</html>

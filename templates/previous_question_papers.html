@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Previous Question Papers - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="faculty-logo">
+        Lex Mentora
+    </a>
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('faculty_information') }}">
+            Faculty
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="question-paper-page">
+
+
+    <div class="question-paper-header">
+
+        <h1>Previous Question Papers</h1>
+
+        <p>
+            Access previous question papers for exam preparation.
+        </p>
+
+    </div>
+
+
+
+    {% if papers %}
+
+    <!-- ================= INSTANT SEARCH & FILTER BAR (FEATURE 3) ================= -->
+    <div class="filter-toolbar" style="background: #ffffff; border: 1px solid #e1e6eb; border-radius: 10px; padding: 16px 20px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(16, 30, 49, 0.04); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
+        
+        <div style="display: flex; flex: 1; min-width: 260px; gap: 10px; align-items: center; position: relative;">
+            <span style="font-size: 16px; color: #777; position: absolute; left: 14px;">🔍</span>
+            <input 
+                type="text" 
+                id="paperSearchInput" 
+                placeholder="Search papers by title, subject, or year..." 
+                style="width: 100%; padding: 10px 14px 10px 40px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 14px; outline: none; transition: border-color 0.2s;"
+                onfocus="this.style.borderColor='#101e31';" 
+                onblur="this.style.borderColor='#d0d7de';"
+            >
+        </div>
+
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <label for="semFilterSelect" style="font-size: 13px; font-weight: 600; color: #555;">Semester:</label>
+                <select id="semFilterSelect" style="padding: 9px 12px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 13px; outline: none; background: white; color: #101e31; cursor: pointer;">
+                    <option value="">All Semesters</option>
+                    {% set seen_sems = [] %}
+                    {% for p in papers %}
+                        {% if p.semester not in seen_sems %}
+                            {% set _ = seen_sems.append(p.semester) %}
+                            <option value="{{ p.semester }}">{{ p.semester }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button id="resetPaperFilterBtn" type="button" style="padding: 9px 14px; background: #f1f3f5; border: 1px solid #d0d7de; border-radius: 6px; font-size: 13px; color: #444; font-weight: 600; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#e2e6ea'" onmouseout="this.style.background='#f1f3f5'">
+                Clear
+            </button>
+        </div>
+
+        <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f2f5; padding-top: 10px; margin-top: 2px;">
+            <span id="paperCounter" style="font-size: 13px; color: #64748b; font-weight: 500;">
+                Showing <strong>{{ papers|length }}</strong> question paper{{ 's' if papers|length != 1 else '' }}
+            </span>
+        </div>
+
+    </div>
+
+    <!-- NO MATCH MESSAGE -->
+    <div id="noMatchMessage" style="display: none; text-align: center; padding: 40px 20px; background: white; border: 1px dashed #cbd5e1; border-radius: 10px; margin-bottom: 25px;">
+        <div style="font-size: 32px; margin-bottom: 10px;">🔍</div>
+        <h3 style="margin: 0 0 6px 0; color: #101e31; font-size: 18px;">No matching question papers</h3>
+        <p style="margin: 0 0 14px 0; color: #64748b; font-size: 14px;">Try searching with different keywords or clearing semester filters.</p>
+        <button type="button" onclick="document.getElementById('resetPaperFilterBtn').click()" style="padding: 8px 16px; background: #101e31; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">
+            Reset Search & Filters
+        </button>
+    </div>
+
+    <div class="question-paper-grid">
+
+
+        {% for paper in papers %}
+
+
+        <div class="question-paper-card"
+             data-title="{{ paper.paper_title|lower }}"
+             data-subject="{{ paper.subject_name|lower }}"
+             data-year="{{ paper.year|string }}"
+             data-semester="{{ paper.semester }}">
+
+
+            <div class="paper-icon">
+                📄
+            </div>
+
+
+            <div class="paper-content">
+
+                <h2>
+                    {{ paper.paper_title }}
+                </h2>
+
+
+                <div class="paper-info">
+
+                    <p>
+                        <strong>Subject:</strong>
+                        {{ paper.subject_name }}
+                    </p>
+
+                    <p>
+                        <strong>Year:</strong>
+                        {{ paper.year }}
+                    </p>
+
+                    <p>
+                        <strong>Semester:</strong>
+                        {{ paper.semester }}
+                    </p>
+
+                </div>
+
+
+                {% if paper.file_path %}
+
+                <a
+                    href="{{ url_for('uploaded_file', filename=paper.file_path) }}"
+                    target="_blank"
+                    class="paper-button"
+                >
+                    View / Download PDF
+                </a>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("paperSearchInput");
+        const semSelect = document.getElementById("semFilterSelect");
+        const resetBtn = document.getElementById("resetPaperFilterBtn");
+        const counter = document.getElementById("paperCounter");
+        const noMatch = document.getElementById("noMatchMessage");
+        const cards = document.querySelectorAll(".question-paper-card");
+        const totalCount = cards.length;
+
+        function filterPapers() {
+            const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+            const selectedSem = (semSelect ? semSelect.value : "").trim();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const title = card.getAttribute("data-title") || "";
+                const subject = card.getAttribute("data-subject") || "";
+                const year = card.getAttribute("data-year") || "";
+                const semester = card.getAttribute("data-semester") || "";
+
+                const matchesQuery = !query || title.includes(query) || subject.includes(query) || year.includes(query);
+                const matchesSem = !selectedSem || semester === selectedSem;
+
+                if (matchesQuery && matchesSem) {
+                    card.style.display = "";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            if (counter) {
+                counter.innerHTML = `Showing <strong>${visibleCount}</strong> of <strong>${totalCount}</strong> question paper${totalCount !== 1 ? 's' : ''}`;
+            }
+
+            if (noMatch) {
+                noMatch.style.display = (visibleCount === 0 && totalCount > 0) ? "block" : "none";
+            }
+        }
+
+        if (searchInput) searchInput.addEventListener("input", filterPapers);
+        if (semSelect) semSelect.addEventListener("change", filterPapers);
+        if (resetBtn) {
+            resetBtn.addEventListener("click", function() {
+                if (searchInput) searchInput.value = "";
+                if (semSelect) semSelect.value = "";
+                filterPapers();
+            });
+        }
+    });
+    </script>
+
+
+    {% else %}
+
+
+    <div class="no-papers">
+
+        <div class="empty-icon">
+            📄
+        </div>
+
+        <h2>
+            No Previous Question Papers
+        </h2>
+
+        <p>
+            Previous question papers will be available here
+            once they are uploaded.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+
+
+    <div class="back-dashboard">
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 Lex Mentora. All rights reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>

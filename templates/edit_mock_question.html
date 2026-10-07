@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Mock Question - Lex Mentora</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .header {
+            background: #0b1f3a;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .container {
+            width: 700px;
+            max-width: 90%;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #0b1f3a;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #0b1f3a;
+        }
+
+        textarea,
+        input,
+        select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #c9a227;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .update-btn {
+            background: #c9a227;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #0b1f3a;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            Lex Mentora
+        </h1>
+
+    </div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+
+        <div class="card">
+
+            <h2>
+                Edit Mock Question
+            </h2>
+
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'edit_mock_question',
+                    test_id=test_id,
+                    question_id=question.question_id
+                ) }}">
+
+
+                <!-- QUESTION -->
+
+                <div class="form-group">
+
+                    <label for="question">
+                        Question
+                    </label>
+
+                    <textarea
+                        id="question"
+                        name="question"
+                        required>{{ question.question }}</textarea>
+
+                </div>
+
+
+                <!-- OPTION A -->
+
+                <div class="form-group">
+
+                    <label for="option_a">
+                        Option A
+                    </label>
+
+                    <input
+                        type="text"
+                        id="option_a"
+                        name="option_a"
+                        value="{{ question.option_a }}"
+                        required>
+
+                </div>
+
+
+                <!-- OPTION B -->
+
+                <div class="form-group">
+
+                    <label for="option_b">
+                        Option B
+                    </label>
+
+                    <input
+                        type="text"
+                        id="option_b"
+                        name="option_b"
+                        value="{{ question.option_b }}"
+                        required>
+
+                </div>
+
+
+                <!-- OPTION C -->
+
+                <div class="form-group">
+
+                    <label for="option_c">
+                        Option C
+                    </label>
+
+                    <input
+                        type="text"
+                        id="option_c"
+                        name="option_c"
+                        value="{{ question.option_c }}"
+                        required>
+
+                </div>
+
+
+                <!-- OPTION D -->
+
+                <div class="form-group">
+
+                    <label for="option_d">
+                        Option D
+                    </label>
+
+                    <input
+                        type="text"
+                        id="option_d"
+                        name="option_d"
+                        value="{{ question.option_d }}"
+                        required>
+
+                </div>
+
+
+                <!-- CORRECT ANSWER -->
+
+                <div class="form-group">
+
+                    <label for="correct_answer">
+                        Correct Answer
+                    </label>
+
+                    <select
+                        id="correct_answer"
+                        name="correct_answer"
+                        required>
+
+                        <option value="A"
+                            {% if question.correct_answer == "A" %}
+                                selected
+                            {% endif %}>
+                            A
+                        </option>
+
+                        <option value="B"
+                            {% if question.correct_answer == "B" %}
+                                selected
+                            {% endif %}>
+                            B
+                        </option>
+
+                        <option value="C"
+                            {% if question.correct_answer == "C" %}
+                                selected
+                            {% endif %}>
+                            C
+                        </option>
+
+                        <option value="D"
+                            {% if question.correct_answer == "D" %}
+                                selected
+                            {% endif %}>
+                            D
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="buttons">
+
+                    <button
+                        type="submit"
+                        class="btn update-btn">
+                        Update Question
+                    </button>
+
+
+                    <a
+                        href="{{ url_for(
+                            'manage_mock_questions',
+                            test_id=test_id
+                        ) }}"
+                        class="btn cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

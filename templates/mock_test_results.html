@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mock Test Result - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="faculty-logo">
+
+        Lex Mentora
+
+    </a>
+
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('manage_mock_tests') }}">
+            Mock Tests
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="mock-result-page">
+
+
+    <!-- =========================
+         RESULT CARD
+    ========================= -->
+
+    <div class="mock-result-card">
+
+
+        <!-- RESULT ICON -->
+
+        <div class="mock-result-icon">
+            🎉
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h1>
+            Mock Test Completed!
+        </h1>
+
+
+        <p class="result-message">
+            You have successfully completed the mock test.
+        </p>
+
+
+
+        <!-- =========================
+             TEST INFORMATION
+        ========================= -->
+
+        <div class="result-test-info">
+
+
+            <h2>
+                {{ test.test_title }}
+            </h2>
+
+
+            <p>
+                <strong>Subject:</strong>
+                {{ test.subject_name }}
+            </p>
+
+
+            <p>
+                <strong>Semester:</strong>
+                {{ test.semester }}
+            </p>
+
+
+            <p>
+                <strong>Duration:</strong>
+                {{ test.duration }} minutes
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             SCORE
+        ========================= -->
+
+        <div class="result-score-section">
+
+
+            <span class="score-label">
+                Your Score
+            </span>
+
+
+            <div class="result-score">
+
+                {{ score }}
+
+                <span>
+                    /
+                    {{ total }}
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             RESULT MESSAGE
+        ========================= -->
+
+        {% if score == total %}
+
+            <p class="result-status success">
+                Excellent! You answered all questions correctly.
+            </p>
+
+        {% elif score >= total / 2 %}
+
+            <p class="result-status">
+                Good job! Keep practicing to improve your score.
+            </p>
+
+        {% else %}
+
+            <p class="result-status">
+                Keep studying and try the mock test again.
+            </p>
+
+        {% endif %}
+
+
+
+        <!-- =========================
+             ACTION BUTTONS
+        ========================= -->
+
+        <div class="mock-result-actions">
+
+
+            <a href="{{ url_for('mock_tests') }}"
+               class="btn btn-gold">
+
+                Back to Mock Tests
+
+            </a>
+
+
+            <a href="{{ url_for('my_mock_attempts') }}"
+               class="btn btn-secondary">
+
+                My Results
+
+            </a>
+
+
+        </div>
+
+        {% if questions %}
+        <!-- =========================
+             DETAILED QUESTION REVIEW & ANSWER KEY
+        ========================= -->
+        <div class="test-review-container" style="margin-top: 35px; text-align: left; border-top: 2px solid #e2e8f0; padding-top: 25px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h2 style="font-family: Georgia, serif; font-size: 22px; color: #0b1b3a; margin-bottom: 4px;">
+                        📖 Detailed Question &amp; Answer Key Review
+                    </h2>
+                    <p style="font-size: 14px; color: #64748b;">
+                        Review all questions, your submitted responses, and the verified legal answer key.
+                    </p>
+                </div>
+                <span style="background: #0b1b3a; color: #c49b3b; font-weight: bold; font-size: 13px; padding: 6px 14px; border-radius: 20px;">
+                    {{ questions|length }} Questions Total
+                </span>
+            </div>
+
+            {% for q in questions %}
+                {% set student_ans = user_answers.get(q.question_id) if user_answers else None %}
+                {% set is_correct = (student_ans == q.correct_answer) if student_ans else False %}
+
+                <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); border-left: 5px solid {% if student_ans %}{% if is_correct %}#10b981{% else %}#ef4444{% endif %}{% else %}#3b82f6{% endif %};">
+
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 12px;">
+                        <h3 style="font-size: 16px; color: #0b1b3a; font-weight: 600; line-height: 1.4;">
+                            Q{{ loop.index }}. {{ q.question }}
+                        </h3>
+
+                        {% if student_ans %}
+                            {% if is_correct %}
+                                <span style="background: #d1fae5; color: #065f46; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 4px; white-space: nowrap;">
+                                    ✓ Correct (+1)
+                                </span>
+                            {% else %}
+                                <span style="background: #fee2e2; color: #991b1b; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 4px; white-space: nowrap;">
+                                    ✗ Incorrect (0)
+                                </span>
+                            {% endif %}
+                        {% else %}
+                            <span style="background: #e0e7ff; color: #3730a3; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 4px; white-space: nowrap;">
+                                Key Reference
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px;">
+                        {% for opt_key, opt_val in [('A', q.option_a), ('B', q.option_b), ('C', q.option_c), ('D', q.option_d)] %}
+                            {% set is_this_correct = (opt_key == q.correct_answer) %}
+                            {% set is_this_chosen = (opt_key == student_ans) %}
+
+                            <div style="padding: 10px 14px; border-radius: 6px; font-size: 14px; display: flex; align-items: center; justify-content: space-between;
+                                {% if is_this_correct %}
+                                    background: #ecfdf5; border: 1.5px solid #10b981; color: #065f46; font-weight: 600;
+                                {% elif is_this_chosen and not is_this_correct %}
+                                    background: #fef2f2; border: 1.5px solid #ef4444; color: #991b1b;
+                                {% else %}
+                                    background: #f8fafc; border: 1px solid #e2e8f0; color: #334155;
+                                {% endif %}">
+                                <span><strong>{{ opt_key }}.</strong> {{ opt_val }}</span>
+                                {% if is_this_correct %}
+                                    <span style="font-size: 12px; background: #10b981; color: white; padding: 2px 8px; border-radius: 4px;">✓ Correct Answer</span>
+                                {% elif is_this_chosen %}
+                                    <span style="font-size: 12px; background: #ef4444; color: white; padding: 2px 8px; border-radius: 4px;">✗ Your Choice</span>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div style="background: #f1f5f9; padding: 9px 14px; border-radius: 5px; font-size: 13px; color: #475569; display: flex; justify-content: space-between; align-items: center;">
+                        <span><strong>Verified Answer Key:</strong> Option {{ q.correct_answer }}</span>
+                        {% if student_ans %}
+                            <span><strong>Your Answer:</strong> Option {{ student_ans }}</span>
+                        {% endif %}
+                    </div>
+
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026
+        <span>Lex Mentora</span>
+        — Law Tutoring Institute
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

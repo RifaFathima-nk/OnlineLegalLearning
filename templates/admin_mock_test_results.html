@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mock Test Results | Lex Mentora</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            color: #071936;
+        }
+
+        .header {
+            background: #0b1b3a;
+            color: white;
+            padding: 20px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-family: Georgia, serif;
+        }
+
+        .back {
+            color: #c49b3b;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            margin: 35px auto;
+        }
+
+        .title-section {
+            margin-bottom: 25px;
+        }
+
+        .title-section h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .title-section p {
+            color: #718096;
+        }
+
+        .results-card {
+            background: white;
+            border: 1px solid #e3e6eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0b1b3a;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e3e6eb;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .score {
+            font-weight: bold;
+            color: #0b1b3a;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            color: #718096;
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #bd9639;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #a9822f;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <h1>
+            Lex Mentora
+        </h1>
+
+        <a href="{{ url_for('manage_mock_tests') }}"
+           class="back">
+
+            ← Back to Mock Tests
+
+        </a>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+
+        <!-- TITLE -->
+
+        <div class="title-section">
+
+            <h2>
+                Mock Test Results
+            </h2>
+
+            <p>
+                Test:
+                <strong>{{ test.test_title }}</strong>
+            </p>
+
+        </div>
+
+
+        {% if results %}
+
+
+            <!-- RESULTS TABLE -->
+
+            <div class="results-card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                #
+                            </th>
+
+                            <th>
+                                Student Name
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Score
+                            </th>
+
+                            <th>
+                                Total Marks
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for result in results %}
+
+                            <tr>
+
+                                <td>
+                                    {{ loop.index }}
+                                </td>
+
+                                <td>
+                                    {{ result.name }}
+                                </td>
+
+                                <td>
+                                    {{ result.email }}
+                                </td>
+
+                                <td class="score">
+                                    {{ result.score }}
+                                </td>
+
+                                <td>
+                                    {{ result.total_marks }}
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- NO RESULTS -->
+
+            <div class="empty">
+
+                <h3>
+                    No Attempts Yet
+                </h3>
+
+                <p>
+                    No student has attempted this mock test yet.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+        <!-- BACK BUTTON -->
+
+        <a href="{{ url_for('manage_mock_tests') }}"
+           class="back-btn">
+
+            ← Back to Mock Tests
+
+        </a>
+
+
+    </div>
+
+
+</body>
+
+</html>

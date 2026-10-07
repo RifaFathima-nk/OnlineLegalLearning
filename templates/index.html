@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Legal Learning and Exam Preparation Platform</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- NAVBAR -->
+
+    <header class="home-navbar">
+
+        <div class="home-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Lex Mentora Logo">
+
+            <div class="home-logo-name">
+                Lex <span>Mentora</span>
+            </div>
+
+        </div>
+
+
+        <nav class="home-nav-links">
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('faculty_login') }}">Faculty Portal</a>
+            <a href="{{ url_for('admin_login') }}">Admin Portal</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('login') }}">Student Login</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="home-hero">
+
+        <div class="home-hero-content">
+
+            <h1>
+                Online Legal Learning and
+                <span>Exam Preparation Platform</span>
+            </h1>
+
+
+            <h2>
+                Welcome to Our Platform
+            </h2>
+
+
+            <p>
+                A centralized online learning platform designed for LLB
+                students to access study materials, recorded lectures,
+                mock tests, announcements, and other academic resources.
+            </p>
+
+
+            <p class="home-tagline">
+                Learn. Practice. Prepare.
+            </p>
+
+
+            <p>
+                Access your legal learning resources in one place and
+                prepare effectively for your examinations.
+            </p>
+
+
+            <div class="home-buttons">
+
+                <a href="{{ url_for('register') }}"
+                   class="home-btn home-btn-primary">
+                    Get Started
+                </a>
+
+                <a href="{{ url_for('login') }}"
+                   class="home-btn home-btn-secondary">
+                    Student Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="home-footer">
+
+        <div>
+            © 2026 <span>Lex Mentora</span>. All Rights Reserved.
+        </div>
+
+        <div style="margin-top: 10px; font-size: 13px;">
+            <a href="{{ url_for('faculty_login') }}" style="color: #c49b3b; margin: 0 10px; text-decoration: none;">Faculty Portal</a> | 
+            <a href="{{ url_for('admin_login') }}" style="color: #c49b3b; margin: 0 10px; text-decoration: none;">Admin Portal</a> | 
+            <a href="{{ url_for('contact') }}" style="color: #c49b3b; margin: 0 10px; text-decoration: none;">Support</a>
+        </div>
+
+    </footer>
+
+</body>
+</html>

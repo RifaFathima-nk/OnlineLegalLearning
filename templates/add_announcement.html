@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Announcement - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="faculty-subject-header">
+
+        <div class="faculty-subject-logo">
+            ⚖ <span>Lex Mentora</span>
+        </div>
+
+        <a href="{{ url_for('faculty_announcements', subject_id=subject.subject_id) }}"
+           class="faculty-back-btn">
+            ← Back
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="upload-container">
+
+        <div class="upload-card">
+
+            <h1>Add Announcement</h1>
+
+            <p class="upload-subject">
+                {{ subject.subject_name }}
+                • {{ subject.semester }}
+            </p>
+
+
+            <form method="POST">
+
+                <label>
+                    Announcement Title
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Example: Internal Exam Notice"
+                    required
+                >
+
+
+                <label>
+                    Announcement Description
+                </label>
+
+                <textarea
+                    name="description"
+                    placeholder="Enter announcement details..."
+                    rows="6"
+                    required
+                ></textarea>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-gold upload-btn">
+                    Publish Announcement
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        © 2026
+        <span>Lex Mentora</span>.
+        All Rights Reserved.
+
+    </footer>
+
+</body>
+
+</html>

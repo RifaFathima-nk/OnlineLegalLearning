@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =====================================================
+           DASHBOARD HEADER
+        ===================================================== */
+
+        .dashboard-header {
+            margin-bottom: 35px;
+        }
+
+        .dashboard-header h1 {
+            margin: 0;
+            color: #101e31;
+            font-size: 30px;
+        }
+
+        .dashboard-header p {
+            margin-top: 8px;
+            color: #666;
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+           SECTION TITLE
+        ===================================================== */
+
+        .section-title {
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #101e31;
+        }
+
+
+        /* =====================================================
+           CURRENT SEMESTER SUBJECT LIST
+        ===================================================== */
+
+        .subject-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .subject-row {
+
+            background: white;
+
+            border: 1px solid #e5e5e5;
+
+            border-radius: 8px;
+
+            padding: 15px 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            transition: 0.2s ease;
+        }
+
+        .subject-row:hover {
+
+            border-color: #cfcfcf;
+
+            box-shadow:
+                0 4px 12px rgba(16, 30, 49, 0.08);
+        }
+
+
+        /* SUBJECT INFORMATION */
+
+        .subject-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            min-width: 0;
+        }
+
+        .subject-icon {
+
+            width: 38px;
+            height: 38px;
+
+            background: #f1f3f5;
+
+            border-radius: 7px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 18px;
+
+            flex-shrink: 0;
+        }
+
+        .subject-details {
+
+            min-width: 0;
+        }
+
+        .subject-details h3 {
+
+            margin: 0 0 4px 0;
+
+            color: #101e31;
+
+            font-size: 16px;
+
+            font-weight: 600;
+        }
+
+        .subject-details p {
+
+            margin: 0;
+
+            color: #777;
+
+            font-size: 13px;
+        }
+
+
+        /* SUBJECT BUTTONS */
+
+        .subject-actions {
+
+            display: flex;
+
+            gap: 8px;
+
+            flex-shrink: 0;
+        }
+
+        .subject-actions a {
+
+            text-decoration: none;
+
+            padding: 8px 12px;
+
+            border-radius: 6px;
+
+            font-size: 13px;
+
+            white-space: nowrap;
+        }
+
+        .btn-material {
+
+            background: #111d2f;
+
+            color: white;
+        }
+
+        .btn-material:hover {
+
+            background: #958351;
+        }
+
+        .btn-lecture {
+
+            background: #f0f2f4;
+
+            color: #111d2f;
+        }
+
+        .btn-lecture:hover {
+
+            background: #e3e6e9;
+        }
+
+
+        /* =====================================================
+           SEARCH SECTION
+        ===================================================== */
+
+        .search-section {
+
+            position: relative;
+
+            margin-top: 20px;
+
+            margin-bottom: 45px;
+        }
+
+        .search-section h2 {
+
+            margin-bottom: 15px;
+
+            color: #101e31;
+
+            font-size: 22px;
+        }
+
+
+        /* SEARCH BOX */
+
+        .search-box {
+
+            position: relative;
+
+            width: 100%;
+        }
+
+        .search-box input {
+
+            width: 100%;
+
+            height: 56px;
+
+            box-sizing: border-box;
+
+            padding: 0 18px 0 48px;
+
+            border: 1px solid #d6d9de;
+
+            border-radius: 9px;
+
+            background: white;
+
+            color: #101e31;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.2s ease;
+        }
+
+        .search-box input::placeholder {
+
+            color: #888;
+        }
+
+        .search-box input:focus {
+
+            border-color: #101e31;
+
+            box-shadow:
+                0 0 0 3px rgba(16, 30, 49, 0.07);
+        }
+
+        .search-icon {
+
+            position: absolute;
+
+            left: 17px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #777;
+
+            font-size: 18px;
+
+            pointer-events: none;
+
+            z-index: 2;
+        }
+
+
+        /* =====================================================
+           SEARCH POPUP
+        ===================================================== */
+
+        #searchPopup {
+
+            display: none;
+
+            position: absolute;
+
+            left: 0;
+
+            right: 0;
+
+            top: 100%;
+
+            margin-top: 8px;
+
+            background: white;
+
+            border: 1px solid #dfe3e7;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 10px 30px rgba(16, 30, 49, 0.14);
+
+            max-height: 360px;
+
+            overflow-y: auto;
+
+            z-index: 999;
+        }
+
+
+        /* =====================================================
+           SEARCH RESULT ITEM
+        ===================================================== */
+
+        .popup-subject {
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 15px 18px;
+
+            border-bottom: 1px solid #eeeeee;
+
+            background: white;
+
+            transition: background 0.2s ease;
+        }
+
+        .popup-subject:last-of-type {
+
+            border-bottom: none;
+        }
+
+        .popup-subject:hover {
+
+            background: #f8f9fa;
+        }
+
+
+        /* LEFT SIDE OF RESULT */
+
+        .popup-subject-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            min-width: 0;
+
+            flex: 1;
+        }
+
+
+        /* ICON */
+
+        .popup-icon {
+
+            width: 40px;
+
+            height: 40px;
+
+            background: #f1f3f5;
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 20px;
+
+            flex-shrink: 0;
+        }
+
+
+        /* SUBJECT TEXT */
+
+        .popup-subject-info > div:last-child {
+
+            min-width: 0;
+        }
+
+        .popup-subject h3 {
+
+            margin: 0 0 4px 0;
+
+            color: #101e31;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            line-height: 1.4;
+        }
+
+        .popup-subject p {
+
+            margin: 0;
+
+            color: #777;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           SEARCH RESULT BUTTONS
+        ===================================================== */
+
+        .popup-actions {
+
+            display: flex;
+
+            gap: 7px;
+
+            flex-shrink: 0;
+        }
+
+        .popup-actions a {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            padding: 8px 11px;
+
+            border-radius: 6px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            transition: 0.2s ease;
+        }
+
+
+        /* STUDY MATERIALS */
+
+        .popup-actions a:first-child {
+
+            background: #101e31;
+
+            color: white;
+        }
+
+        .popup-actions a:first-child:hover {
+
+            background: #958351;
+        }
+
+
+        /* LECTURES */
+
+        .popup-actions a:last-child {
+
+            background: #eef0f3;
+
+            color: #101e31;
+        }
+
+        .popup-actions a:last-child:hover {
+
+            background: #dfe3e7;
+        }
+
+
+        /* =====================================================
+           NO RESULTS
+        ===================================================== */
+
+        #searchNoResults {
+
+            display: none;
+
+            padding: 20px;
+
+            text-align: center;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           LEARNING & EXAM RESOURCES
+        ===================================================== */
+
+        .resources-section {
+
+            margin-top: 40px;
+        }
+
+        .resources-section h2 {
+
+            margin-bottom: 20px;
+
+            color: #101e31;
+
+            font-size: 22px;
+        }
+
+        .resource-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+
+            gap: 18px;
+        }
+
+        .resource-card {
+
+            background: white;
+
+            border: 1px solid #e5e5e5;
+
+            border-radius: 10px;
+
+            padding: 24px;
+
+            transition: 0.2s ease;
+        }
+
+        .resource-card:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 6px 18px rgba(16, 30, 49, 0.08);
+        }
+
+        .resource-icon {
+
+            font-size: 28px;
+
+            margin-bottom: 12px;
+        }
+
+        .resource-card h3 {
+
+            margin: 0 0 8px 0;
+
+            color: #101e31;
+
+            font-size: 17px;
+        }
+
+        .resource-card p {
+
+            color: #666;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+            margin-bottom: 17px;
+        }
+
+        .resource-card a {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            background: #111d2f;
+
+            color: white;
+
+            padding: 9px 14px;
+
+            border-radius: 6px;
+
+            font-size: 13px;
+
+            transition: 0.2s;
+        }
+
+        .resource-card a:hover {
+
+            background: #958351;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .dashboard-header h1 {
+
+                font-size: 25px;
+            }
+
+            .subject-row {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .subject-actions {
+
+                width: 100%;
+            }
+
+            .subject-actions a {
+
+                flex: 1;
+
+                text-align: center;
+            }
+
+            .popup-subject {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 13px;
+            }
+
+            .popup-actions {
+
+                width: 100%;
+            }
+
+            .popup-actions a {
+
+                flex: 1;
+
+                text-align: center;
+            }
+
+        }
+
+        /* =====================================================
+           ACADEMIC PERFORMANCE & ANALYTICS STYLES
+        ===================================================== */
+        .analytics-container {
+            background: #ffffff;
+            border: 1px solid #e1e6eb;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 16px rgba(16, 30, 49, 0.05);
+        }
+
+        .analytics-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .analytics-header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analytics-header-title h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #101e31;
+            font-weight: 700;
+        }
+
+        .analytics-badge {
+            background: #eef2f7;
+            color: #101e31;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #d4dbe3;
+        }
+
+        .analytics-kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: #f8fafc;
+            border: 1px solid #e5e9f0;
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 30, 49, 0.08);
+            border-color: #c49b3b;
+        }
+
+        .kpi-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #101e31;
+            line-height: 1.2;
+        }
+
+        .kpi-subtext {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .kpi-progress-bar {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .kpi-progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #101e31 0%, #c49b3b 100%);
+            transition: width 0.4s ease;
+        }
+
+        /* RECENT ATTEMPTS TIMELINE */
+        .recent-attempts-section {
+            border-top: 1px solid #edf2f7;
+            padding-top: 20px;
+        }
+
+        .recent-attempts-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #101e31;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .recent-attempts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .recent-attempt-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: #fdfdfd;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .recent-attempt-row:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .recent-attempt-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .recent-attempt-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #101e31;
+        }
+
+        .recent-attempt-meta {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .recent-attempt-score-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .score-pill {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .score-pill-pass {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #c8e6c9;
+        }
+
+        .score-pill-warn {
+            background: #fff8e1;
+            color: #b78103;
+            border: 1px solid #ffe082;
+        }
+
+        .score-pill-fail {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+
+        .btn-attempt-review {
+            font-size: 12px;
+            font-weight: 600;
+            color: #101e31;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-attempt-review:hover {
+            background: #101e31;
+            color: #ffffff;
+            border-color: #101e31;
+        }
+
+        .empty-analytics-box {
+            text-align: center;
+            padding: 24px 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .empty-analytics-box p {
+            margin: 0 0 12px 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .btn-take-mock {
+            display: inline-block;
+            background: #101e31;
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-take-mock:hover {
+            background: #c49b3b;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo-section">
+
+        <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="Lex Mentora Logo"
+        >
+
+        <div class="logo-name">
+
+            LEX <span>MENTORA</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN CONTAINER
+===================================================== -->
+
+<div class="container">
+
+
+    <!-- =================================================
+         WELCOME
+    ================================================= -->
+
+    <div class="dashboard-header">
+
+        <h1>
+            Welcome, {{ name }} 👋
+        </h1>
+
+        <p>
+            Learn Law. Think Law. Excel.
+        </p>
+
+    </div>
+
+    <!-- =================================================
+         STUDENT PERFORMANCE ANALYTICS (FEATURE 2)
+    ================================================= -->
+    {% if analytics %}
+    <div class="analytics-container">
+
+        <div class="analytics-header">
+            <div class="analytics-header-title">
+                <span style="font-size: 22px;">📊</span>
+                <h2>Exam Readiness & Mock Test Analytics</h2>
+            </div>
+            <span class="analytics-badge">
+                {{ semester }}
+            </span>
+        </div>
+
+        <div class="analytics-kpis">
+
+            <!-- KPI 1: AVERAGE SCORE -->
+            <div class="kpi-card">
+                <div class="kpi-label">
+                    <span>🎯</span> Average Score
+                </div>
+                <div class="kpi-value">
+                    {% if analytics.total_attempts > 0 %}
+                        {{ analytics.avg_score }}%
+                    {% else %}
+                        —
+                    {% endif %}
+                </div>
+                <div class="kpi-progress-bar">
+                    <div class="kpi-progress-fill" style="width: {{ analytics.avg_score }}%;"></div>
+                </div>
+                <div class="kpi-subtext">
+                    {% if analytics.avg_score >= 70 %}
+                        Strong performance
+                    {% elif analytics.avg_score >= 40 %}
+                        Passing — room to improve
+                    {% elif analytics.total_attempts > 0 %}
+                        Needs intensive practice
+                    {% else %}
+                        No tests attempted yet
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- KPI 2: TESTS COMPLETED VS PENDING -->
+            <div class="kpi-card">
+                <div class="kpi-label">
+                    <span>📝</span> Tests Completed
+                </div>
+                <div class="kpi-value">
+                    {{ analytics.tests_attempted }} <span style="font-size: 16px; color: #64748b; font-weight: normal;">/ {{ analytics.total_available }}</span>
+                </div>
+                <div class="kpi-progress-bar">
+                    <div class="kpi-progress-fill" style="width: {{ analytics.completion_rate }}%;"></div>
+                </div>
+                <div class="kpi-subtext">
+                    {{ analytics.tests_pending }} pending in syllabus ({{ analytics.completion_rate }}% completed)
+                </div>
+            </div>
+
+            <!-- KPI 3: BEST SCORE -->
+            <div class="kpi-card">
+                <div class="kpi-label">
+                    <span>🏆</span> Best Score
+                </div>
+                <div class="kpi-value">
+                    {% if analytics.total_attempts > 0 %}
+                        {{ analytics.best_score }}%
+                    {% else %}
+                        —
+                    {% endif %}
+                </div>
+                <div class="kpi-progress-bar">
+                    <div class="kpi-progress-fill" style="width: {{ analytics.best_score }}%;"></div>
+                </div>
+                <div class="kpi-subtext">
+                    Across {{ analytics.total_attempts }} total attempt{{ 's' if analytics.total_attempts != 1 else '' }}
+                </div>
+            </div>
+
+            <!-- KPI 4: QUICK ACTION -->
+            <div class="kpi-card" style="justify-content: center; align-items: flex-start;">
+                <div class="kpi-label">
+                    <span>⚡</span> Quick Navigation
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px;">
+                    <a href="{{ url_for('mock_tests') }}" class="btn-take-mock" style="text-align: center; font-size: 12px; padding: 7px 10px;">
+                        📝 Available Mock Tests
+                    </a>
+                    <a href="{{ url_for('my_mock_attempts') }}" style="text-align: center; font-size: 12px; padding: 7px 10px; background: #eef2f7; color: #101e31; border-radius: 6px; text-decoration: none; font-weight: 600;">
+                        📋 All Attempt Records
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RECENT ATTEMPTS TIMELINE -->
+        <div class="recent-attempts-section">
+            <div class="recent-attempts-title">
+                <span>Recent Mock Test Activity</span>
+                {% if recent_attempts %}
+                    <a href="{{ url_for('my_mock_attempts') }}" style="font-size: 13px; color: #958351; text-decoration: none; font-weight: 600;">
+                        View All →
+                    </a>
+                {% endif %}
+            </div>
+
+            {% if recent_attempts %}
+                <div class="recent-attempts-list">
+                    {% for attempt in recent_attempts %}
+                        <div class="recent-attempt-row">
+                            <div class="recent-attempt-info">
+                                <div class="recent-attempt-name">
+                                    {{ attempt.test_title }} &bull; {{ attempt.subject_name }}
+                                </div>
+                                <div class="recent-attempt-meta">
+                                    Attempted on {{ attempt.attempted_at.strftime('%d %b %Y, %I:%M %p') if attempt.attempted_at else 'Recent' }}
+                                </div>
+                            </div>
+                            <div class="recent-attempt-score-group">
+                                {% if attempt.percentage >= 70 %}
+                                    <span class="score-pill score-pill-pass">{{ attempt.score }} / {{ attempt.total_marks }} ({{ attempt.percentage }}%)</span>
+                                {% elif attempt.percentage >= 40 %}
+                                    <span class="score-pill score-pill-warn">{{ attempt.score }} / {{ attempt.total_marks }} ({{ attempt.percentage }}%)</span>
+                                {% else %}
+                                    <span class="score-pill score-pill-fail">{{ attempt.score }} / {{ attempt.total_marks }} ({{ attempt.percentage }}%)</span>
+                                {% endif %}
+
+                                <a href="{{ url_for('review_mock_test', test_id=attempt.test_id) }}" class="btn-attempt-review">
+                                    📖 Review Answers
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-analytics-box">
+                    <p>No mock test attempts recorded yet. Test your knowledge to track your strengths!</p>
+                    <a href="{{ url_for('mock_tests') }}" class="btn-take-mock">Take a Mock Test Now</a>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+    {% endif %}
+
+    <!-- =================================================
+         CURRENT SEMESTER SUBJECTS
+    ================================================= -->
+
+    <div class="section-title">
+
+        <h2>
+            Current Semester Subjects
+        </h2>
+
+    </div>
+
+
+    <div class="subject-list">
+
+        {% for subject in subjects %}
+
+            {% if subject.semester == semester %}
+
+                <div class="subject-row">
+
+
+                    <div class="subject-info">
+
+                        <div class="subject-icon">
+                            📚
+                        </div>
+
+
+                        <div class="subject-details">
+
+                            <h3>
+                                {{ subject.subject_name }}
+                            </h3>
+
+                            <p>
+                                {{ subject.semester }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject-actions">
+
+                        <a
+                            href="{{ url_for(
+                                'student_study_materials',
+                                subject_id=subject.subject_id
+                            ) }}"
+                            class="btn-material"
+                        >
+                            Study Materials
+                        </a>
+
+
+                        <a
+                            href="{{ url_for(
+                                'student_recorded_lectures',
+                                subject_id=subject.subject_id
+                            ) }}"
+                            class="btn-lecture"
+                        >
+                            Recorded Lectures
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+
+
+    <!-- =================================================
+         SEARCH SUBJECTS
+    ================================================= -->
+
+    <div class="search-section">
+
+        <h2>
+            Search Subjects
+        </h2>
+
+
+        <!-- SEARCH INPUT -->
+
+        <div class="search-box">
+
+            <span class="search-icon">
+                🔍
+            </span>
+
+            <input
+                type="text"
+                id="subjectSearch"
+                placeholder="Search current or previous subjects..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             SEARCH POPUP
+        ================================================= -->
+
+        <div id="searchPopup">
+
+
+            {% for subject in subjects %}
+
+                <div
+                    class="popup-subject"
+                    data-subject="{{ subject.subject_name|lower }}"
+                >
+
+
+                    <div class="popup-subject-info">
+
+
+                        <div class="popup-icon">
+                            📚
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                {{ subject.subject_name }}
+                            </h3>
+
+                            <p>
+                                {{ subject.semester }}
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="popup-actions">
+
+
+                        <a
+                            href="{{ url_for(
+                                'student_study_materials',
+                                subject_id=subject.subject_id
+                            ) }}"
+                        >
+                            Study Materials
+                        </a>
+
+
+                        <a
+                            href="{{ url_for(
+                                'student_recorded_lectures',
+                                subject_id=subject.subject_id
+                            ) }}"
+                        >
+                            Lectures
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+            {% endfor %}
+
+
+            <div id="searchNoResults">
+
+                No matching subjects found.
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         LEARNING & EXAM RESOURCES
+    ================================================= -->
+
+    <div class="resources-section">
+
+
+        <h2>
+            Learning & Exam Resources
+        </h2>
+
+
+        <div class="resource-grid">
+
+
+            <!-- PREVIOUS QUESTION PAPERS -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">
+                    📝
+                </div>
+
+                <h3>
+                    Previous Question Papers
+                </h3>
+
+                <p>
+                    Practice previous university
+                    examination question papers.
+                </p>
+
+                <a
+                    href="{{ url_for('previous_question_papers') }}"
+                >
+                    View Papers
+                </a>
+
+            </div>
+
+
+
+            <!-- ANNOUNCEMENTS -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">
+                    📢
+                </div>
+
+                <h3>
+                    Announcements
+                </h3>
+
+                <p>
+                    View the latest academic
+                    announcements and updates.
+                </p>
+
+                <a
+                    href="{{ url_for('student_announcements') }}"
+                >
+                    View Announcements
+                </a>
+
+            </div>
+
+
+
+            <!-- MOCK TESTS -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Mock Tests
+                </h3>
+
+                <p>
+                    Test your knowledge with
+                    subject-wise MCQ mock tests.
+                </p>
+
+                <a
+                    href="{{ url_for('mock_tests') }}"
+                >
+                    View Tests
+                </a>
+
+            </div>
+            <!-- MY MOCK ATTEMPTS -->
+
+<div class="resource-card">
+
+    <div class="resource-icon">
+        📊
+    </div>
+
+    <h3>
+        My Mock Attempts
+    </h3>
+
+    <p>
+        View your previous mock test attempts
+        and scores.
+    </p>
+
+    <a
+        href="{{ url_for('my_mock_attempts') }}"
+    >
+        View My Results
+    </a>
+
+</div>
+
+
+            <!-- CASE PRACTICE -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">
+                    ⚖️
+                </div>
+
+                <h3>
+                    Case-Based Legal Practice
+                </h3>
+
+                <p>
+                    Analyse legal cases and
+                    practice practical questions.
+                </p>
+
+                <a
+                    href="{{ url_for('case_based_practice') }}"
+                >
+                    Practice Cases
+                </a>
+
+            </div>
+
+
+
+            <!-- FACULTY -->
+
+            <div class="resource-card">
+
+                <div class="resource-icon">
+                    👨‍🏫
+                </div>
+
+                <h3>
+                    Faculty Information
+                </h3>
+
+                <p>
+                    View faculty profiles and
+                    subject information.
+                </p>
+
+                <a href="{{ url_for('faculty_information') }}">
+                    View Faculty
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026
+
+        <span>
+            Lex Mentora
+        </span>
+
+        — Law Tutoring Institute
+
+    </p>
+
+</footer>
+
+
+
+<!-- =====================================================
+     SEARCH JAVASCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    const searchInput =
+        document.getElementById("subjectSearch");
+
+    const searchPopup =
+        document.getElementById("searchPopup");
+
+    const subjects =
+        document.querySelectorAll(".popup-subject");
+
+    const noResults =
+        document.getElementById("searchNoResults");
+
+
+    /* =================================================
+       SEARCH INPUT
+    ================================================= */
+
+    searchInput.addEventListener("input", function () {
+
+
+        const searchText =
+            searchInput.value.toLowerCase().trim();
+
+
+        /* ---------------------------------------------
+           EMPTY SEARCH
+        --------------------------------------------- */
+
+        if (searchText === "") {
+
+
+            searchPopup.style.display = "none";
+
+
+            noResults.style.display = "none";
+
+
+            subjects.forEach(function (subject) {
+
+                subject.style.display = "none";
+
+            });
+
+
+            return;
+        }
+
+
+        /* ---------------------------------------------
+           SHOW SEARCH POPUP
+        --------------------------------------------- */
+
+        searchPopup.style.display = "block";
+
+
+        let found = 0;
+
+
+        /* ---------------------------------------------
+           SEARCH SUBJECTS
+        --------------------------------------------- */
+
+        subjects.forEach(function (subject) {
+
+
+            const subjectName =
+                subject.getAttribute("data-subject");
+
+
+            if (subjectName.includes(searchText)) {
+
+
+                subject.style.display = "flex";
+
+
+                found++;
+
+
+            } else {
+
+
+                subject.style.display = "none";
+
+            }
+
+        });
+
+
+        /* ---------------------------------------------
+           NO RESULTS
+        --------------------------------------------- */
+
+        if (found === 0) {
+
+
+            noResults.style.display = "block";
+
+
+        } else {
+
+
+            noResults.style.display = "none";
+
+        }
+
+
+    });
+
+
+    /* =================================================
+       CLOSE POPUP WHEN CLICKING OUTSIDE
+    ================================================= */
+
+    document.addEventListener("click", function (event) {
+
+
+        const searchSection =
+            document.querySelector(".search-section");
+
+
+        if (!searchSection.contains(event.target)) {
+
+
+            searchPopup.style.display = "none";
+
+        }
+
+    });
+
+
+});
+
+</script>
+
+
+</body>
+
+</html>

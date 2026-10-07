@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Case-Based Legal Practice - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="faculty-logo">
+        Lex Mentora
+    </a>
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('faculty_information') }}">
+            Faculty
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="case-practice-page">
+
+
+    <div class="case-practice-header">
+
+        <h1>Case-Based Legal Practice</h1>
+
+        <p>
+            Analyse the legal case and answer the questions based on it.
+        </p>
+
+    </div>
+
+
+    {% if cases %}
+
+
+        {% for case in cases %}
+
+        <section class="case-card">
+
+
+            <!-- CASE HEADER -->
+
+            <div class="case-card-header">
+
+                <div class="case-icon">
+                    ⚖️
+                </div>
+
+                <div>
+
+                    <h2>
+                        {{ case.case_title }}
+                    </h2>
+
+                    <span class="case-subject">
+                        {{ case.subject_name }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CASE DESCRIPTION -->
+
+            <div class="case-description">
+
+                <h3>Case Description</h3>
+
+                <p>
+                    {{ case.case_description }}
+                </p>
+
+            </div>
+
+
+            <!-- ================= START SECTION ================= -->
+
+            <div class="case-start-section">
+
+                <button type="button"
+                        class="start-practice-btn"
+                        onclick="startPractice('{{ case.case_id }}')">
+
+                    Start Practice
+
+                </button>
+
+            </div>
+
+
+            <!-- ================= QUESTIONS ================= -->
+
+            <div id="practice-{{ case.case_id }}"
+                 class="case-questions"
+                 style="display: none;">
+
+                <form method="POST">
+
+                    <input type="hidden" name="case_id" value="{{ case.case_id }}">
+
+                    {% set question_number = namespace(value=0) %}
+
+
+                    {% for q in questions %}
+
+                        {% if q.case_id == case.case_id %}
+
+                            {% set question_number.value =
+                               question_number.value + 1 %}
+
+
+                            <div class="case-question">
+
+                                <h3>
+
+                                    {{ question_number.value }}.
+                                    {{ q.question }}
+
+                                </h3>
+
+
+                                <div class="case-options">
+
+
+                                    <label class="case-option">
+
+                                        <input
+                                            type="radio"
+                                            name="question_{{ q.question_id }}"
+                                            value="A"
+                                            required
+                                        >
+
+                                        <span>
+                                            <strong>A.</strong>
+                                            {{ q.option_a }}
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="case-option">
+
+                                        <input
+                                            type="radio"
+                                            name="question_{{ q.question_id }}"
+                                            value="B"
+                                        >
+
+                                        <span>
+                                            <strong>B.</strong>
+                                            {{ q.option_b }}
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="case-option">
+
+                                        <input
+                                            type="radio"
+                                            name="question_{{ q.question_id }}"
+                                            value="C"
+                                        >
+
+                                        <span>
+                                            <strong>C.</strong>
+                                            {{ q.option_c }}
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="case-option">
+
+                                        <input
+                                            type="radio"
+                                            name="question_{{ q.question_id }}"
+                                            value="D"
+                                        >
+
+                                        <span>
+                                            <strong>D.</strong>
+                                            {{ q.option_d }}
+                                        </span>
+
+                                    </label>
+
+
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+
+                    {% if question_number.value > 0 %}
+
+                    <div class="case-submit">
+
+                        <button type="submit">
+                            Submit Answers
+                        </button>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="no-case-questions">
+
+                        <p>
+                            No questions are available for this case yet.
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+
+                </form>
+
+            </div>
+
+
+        </section>
+
+        {% endfor %}
+
+
+    {% else %}
+
+
+        <div class="no-cases">
+
+            <div class="empty-case-icon">
+                ⚖️
+            </div>
+
+            <h2>
+                No Case Studies Available
+            </h2>
+
+            <p>
+                Case-based legal practice will be available here
+                once cases are added.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+
+    <!-- BACK -->
+
+    <div class="back-dashboard">
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 Lex Mentora. All rights reserved.
+    </p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function startPractice(caseId) {
+
+    const practiceSection =
+        document.getElementById("practice-" + caseId);
+
+    const startButton =
+        event.currentTarget;
+
+    if (practiceSection.style.display === "none") {
+
+        practiceSection.style.display = "block";
+
+        startButton.textContent = "Practice Started";
+
+        startButton.disabled = true;
+
+        startButton.classList.add("practice-started");
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>

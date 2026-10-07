@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | Lex Mentora</title>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f6f8;
+    }
+
+    /* ================= MAIN PAGE ================= */
+
+    .login-page {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        overflow: hidden;
+    }
+
+    /* ================= LEFT SIDE ================= */
+
+    .left-section {
+        width: 42%;
+        height: 100vh;
+        background: #0b1b3a;
+        color: white;
+        padding: 45px 55px;
+        position: relative;
+        overflow: hidden;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .left-section::before {
+        content: "";
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        border: 1px solid rgba(184, 151, 70, 0.20);
+        transform: rotate(45deg);
+        right: -220px;
+        bottom: -100px;
+    }
+
+    .left-section::after {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border: 1px solid rgba(184, 151, 70, 0.15);
+        transform: rotate(45deg);
+        right: -170px;
+        bottom: -50px;
+    }
+
+    /* ================= LOGO ================= */
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .brand img {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+        background: white;
+        border-radius: 7px;
+    }
+
+    .brand-text h2 {
+        font-family: Georgia, serif;
+        font-size: 27px;
+        font-weight: normal;
+        letter-spacing: 1px;
+    }
+
+    .brand-text p {
+        color: #c49b3b;
+        font-size: 13px;
+        letter-spacing: 2px;
+        margin-top: 4px;
+    }
+
+    /* ================= LEFT CONTENT ================= */
+
+    .left-content {
+        position: relative;
+        z-index: 2;
+        max-width: 480px;
+    }
+
+    .left-content h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(32px, 3.2vw, 44px);
+        line-height: 1.25;
+        font-weight: normal;
+        margin-bottom: 20px;
+    }
+
+    .left-content p {
+        color: #d4dbea;
+        font-size: 17px;
+        line-height: 1.7;
+        max-width: 430px;
+    }
+
+    /* ================= TAGLINE ================= */
+
+    .tagline {
+        position: relative;
+        z-index: 2;
+        color: #91a0bd;
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    /* ================= RIGHT SIDE ================= */
+
+    .right-section {
+        width: 58%;
+        height: 100vh;
+        background: #f7f8fa;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 35px 70px;
+        overflow: hidden;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: 570px;
+    }
+
+    /* ================= TITLE ================= */
+
+    .portal-title {
+        color: #bd9639;
+        font-size: 16px;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+        font-weight: bold;
+    }
+
+    .login-box h1 {
+        color: #071936;
+        font-size: clamp(30px, 3vw, 38px);
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        color: #68748a;
+        font-size: 17px;
+        margin-bottom: 32px;
+    }
+
+    /* ================= FORM ================= */
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #071936;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-group input {
+        width: 100%;
+        height: 54px;
+        border: 1px solid #d0d5dd;
+        border-radius: 8px;
+        background: white;
+
+        padding: 0 18px;
+
+        font-size: 16px;
+        color: #071936;
+        outline: none;
+    }
+
+    .form-group input::placeholder {
+        color: #a2acbd;
+    }
+
+    .form-group input:focus {
+        border-color: #bd9639;
+        box-shadow: 0 0 0 3px rgba(189, 150, 57, 0.12);
+    }
+
+    /* ================= FORGOT PASSWORD ================= */
+
+    .forgot {
+        display: block;
+        text-align: right;
+        margin-top: -2px;
+        margin-bottom: 22px;
+    }
+
+    .forgot a {
+        color: #12366b;
+        text-decoration: none;
+        font-size: 15px;
+    }
+
+    .forgot a:hover {
+        color: #bd9639;
+    }
+
+    /* ================= LOGIN BUTTON ================= */
+
+    .login-button {
+        width: 100%;
+        height: 56px;
+        border: none;
+        border-radius: 8px;
+
+        background: #081936;
+        color: white;
+
+        font-size: 18px;
+        font-weight: bold;
+
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-button:hover {
+        background: #bd9639;
+    }
+
+    /* ================= DIVIDER ================= */
+
+    .divider {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        margin: 25px 0;
+
+        color: #8a94a5;
+        font-size: 14px;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: "";
+        height: 1px;
+        background: #e0e3e8;
+        flex: 1;
+    }
+
+    /* ================= REGISTER ================= */
+
+    .register-text {
+        text-align: center;
+        color: #68748a;
+        font-size: 16px;
+    }
+
+    .register-text a {
+        color: #071936;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .register-text a:hover {
+        color: #bd9639;
+    }
+
+    /* ================= HOME ================= */
+
+    .home-link {
+        display: block;
+        text-align: center;
+
+        margin-top: 25px;
+
+        color: #68748a;
+        text-decoration: none;
+        font-size: 15px;
+    }
+
+    .home-link:hover {
+        color: #bd9639;
+    }
+
+    /* ================= SMALL LAPTOP ================= */
+
+    @media (max-height: 700px) and (min-width: 901px) {
+
+        .left-section {
+            padding: 30px 45px;
+        }
+
+        .brand img {
+            width: 55px;
+            height: 55px;
+        }
+
+        .brand-text h2 {
+            font-size: 23px;
+        }
+
+        .left-content h1 {
+            font-size: 32px;
+        }
+
+        .left-content p {
+            font-size: 15px;
+        }
+
+        .right-section {
+            padding: 25px 55px;
+        }
+
+        .subtitle {
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            height: 48px;
+        }
+
+        .login-button {
+            height: 50px;
+        }
+
+        .divider {
+            margin: 18px 0;
+        }
+
+        .home-link {
+            margin-top: 18px;
+        }
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 900px) {
+
+        html,
+        body {
+            overflow: auto;
+        }
+
+        .login-page {
+            height: auto;
+            min-height: 100vh;
+            flex-direction: column;
+            overflow: visible;
+        }
+
+        .left-section {
+            width: 100%;
+            height: auto;
+            min-height: 300px;
+            padding: 35px 30px;
+        }
+
+        .right-section {
+            width: 100%;
+            height: auto;
+            min-height: 600px;
+            padding: 40px 25px;
+            overflow: visible;
+        }
+
+        .left-content h1 {
+            font-size: 32px;
+        }
+    }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-page">
+
+
+    <!-- ================= LEFT SECTION ================= -->
+
+    <section class="left-section">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="Lex Mentora Logo">
+
+            <div class="brand-text">
+
+                <h2>Lex Mentora</h2>
+
+                <p>
+                    LAW TUTORING WEBSITE
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="left-content">
+
+            <h1>
+                Structured guidance for
+                serious law students.
+            </h1>
+
+            <p>
+                Sign in to access your courses,
+                case briefs, and mentor sessions.
+            </p>
+
+        </div>
+
+
+        <!-- TAGLINE -->
+
+        <div class="tagline">
+
+            LEARN LAW · THINK LAW · EXCEL
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= RIGHT SECTION ================= -->
+
+    <section class="right-section">
+
+
+        <div class="login-box">
+
+
+            <div class="portal-title">
+                STUDENT PORTAL
+            </div>
+
+
+            <h1>
+                Sign in to your account
+            </h1>
+
+
+            <p class="subtitle">
+                Enter your credentials to continue.
+            </p>
+
+            {% if error %}
+            <div style="background: #fde8e8; border: 1px solid #f8b4b4; border-left: 4px solid #e02424; color: #9b1c1c; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; font-weight: 500;">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST">
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ email or '' }}"
+                        placeholder="you@example.com"
+                        required>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div style="position: relative;">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            style="padding-right: 45px;"
+                            required>
+
+                        <button
+                            type="button"
+                            onclick="togglePasswordVisibility()"
+                            style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; color: #718096; padding: 4px;"
+                            title="Toggle Password Visibility">
+                            👁️
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- FORGOT PASSWORD -->
+
+                <div class="forgot">
+
+                    <a href="#">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <!-- LOGIN -->
+
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    Sign In
+
+                </button>
+
+
+            </form>
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+
+            <!-- REGISTER -->
+
+            <p class="register-text">
+
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+                    Register here
+                </a>
+
+            </p>
+
+            <div style="margin-top: 14px; text-align: center; font-size: 14px; color: #68748a;">
+                Staff Login: <a href="{{ url_for('faculty_login') }}" style="color: #12366b; font-weight: 600; text-decoration: none;">Faculty Portal</a> &nbsp;|&nbsp; <a href="{{ url_for('admin_login') }}" style="color: #12366b; font-weight: 600; text-decoration: none;">Admin Portal</a>
+            </div>
+
+            <!-- HOME -->
+
+            <a
+                href="{{ url_for('home') }}"
+                class="home-link">
+
+                ← Back to Home
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+<script>
+function togglePasswordVisibility() {
+    const pwd = document.getElementById("password");
+    if (pwd) {
+        pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+}
+</script>
+
+</body>
+
+</html>

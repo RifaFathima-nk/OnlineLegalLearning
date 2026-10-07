@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Practice Result - Lex Mentora</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="faculty-top-nav">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="faculty-logo">
+        Lex Mentora
+    </a>
+
+    <div class="faculty-nav-links">
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('faculty_information') }}">
+            Faculty
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= RESULT ================= -->
+
+<main class="practice-result-page">
+
+
+    <div class="practice-result-header">
+
+        <div class="result-icon">
+            ⚖️
+        </div>
+
+        <h1>
+            Practice Result
+        </h1>
+
+        <p>
+            {% if case_title %}{{ case_title }}{% else %}Case-Based Legal Practice{% endif %}
+        </p>
+
+    </div>
+
+
+
+    <!-- SCORE CARD -->
+
+    <div class="result-score-card">
+
+        <h2>
+            Your Score
+        </h2>
+
+        <div class="result-score">
+
+            {{ score }}
+            <span>/ {{ total }}</span>
+
+        </div>
+
+
+        {% if total > 0 %}
+
+        <p class="result-message">
+
+            You answered
+            <strong>{{ score }}</strong>
+            out of
+            <strong>{{ total }}</strong>
+            questions correctly.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- RESULT SUMMARY -->
+
+    {% if total > 0 %}
+
+    <div class="result-summary">
+
+        <div class="result-summary-item">
+
+            <span class="result-number">
+                {{ score }}
+            </span>
+
+            <span class="result-label">
+                Correct
+            </span>
+
+        </div>
+
+
+        <div class="result-summary-item">
+
+            <span class="result-number">
+                {{ total - score }}
+            </span>
+
+            <span class="result-label">
+                Incorrect
+            </span>
+
+        </div>
+
+
+        <div class="result-summary-item">
+
+            <span class="result-number">
+
+                {{ ((score / total) * 100)|round|int }}%
+
+            </span>
+
+            <span class="result-label">
+                Score
+            </span>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- ACTIONS -->
+
+    <div class="result-actions">
+
+        <a href="{{ url_for('case_based_practice') }}"
+           class="result-primary-btn">
+
+            Try Again
+
+        </a>
+
+
+        <a href="{{ url_for('dashboard') }}"
+           class="result-secondary-btn">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p>
+        © 2026 Lex Mentora. All rights reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>
