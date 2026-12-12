@@ -18,3 +18,6 @@ else:
     MYSQL_PASSWORD = "YOUR_LOCAL_PASSWORD"
     MYSQL_DATABASE = "legal_learning"
     MYSQL_PORT = 3306
+
+print("DATABASE_URL detected:", bool(DATABASE_URL))
+print("MYSQL_HOST:", MYSQL_HOST)
